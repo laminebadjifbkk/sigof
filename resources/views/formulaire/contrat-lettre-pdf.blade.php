@@ -5,7 +5,8 @@
     <meta charset="utf-8" />
     {{-- <title>{{ $title }}</title> --}}
     <title>Contrats et lettre de prise en charge de
-        {{ format_proper_name($formulaire->prenom) . ' ' . remove_accents_uppercase($formulaire->nom) }} </title>
+        {{ format_proper_name($formulaire->prenom) . ' ' . remove_accents_uppercase($formulaire->nom) }}
+    </title>
 
     <!-- Favicons -->
     <link href="{{ asset('assets/img/favicon-32x32.png') }}" rel="icon">
@@ -253,8 +254,12 @@
             </div>
 
 
-            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
-                style="width: 340px; margin-top: 10px;">
+            {{-- <img
+                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
+                style="width: 340px; margin-top: 10px;"> --}}
+
+            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
+                style="width:100px;">
 
             <div style="text-align:right;">
                 <strong><i>Directeur général</i></strong>
@@ -324,14 +329,14 @@
                 <b>A</b><br>
                 {{ $formulaire?->responsable_etablieement }} de/du
                 {!! nl2br(
-                    e(
-                        $formulaire->nom_etablissement .
-                            // ajouter uniquement si autre_2 est différent de nom_etablissement
-                            ($formulaire?->autre_2 && $formulaire?->autre_2 !== 'au'
-                                ? ' (' . str_replace(["l'", 'à ', 'au '], '', $formulaire?->autre_2) . ')'
-                                : ''),
-                    ),
-                ) !!}
+    e(
+        $formulaire->nom_etablissement .
+            // ajouter uniquement si autre_2 est différent de nom_etablissement
+        ($formulaire?->autre_2 && $formulaire?->autre_2 !== 'au'
+            ? ' (' . str_replace(["l'", 'à ', 'au '], '', $formulaire?->autre_2) . ')'
+            : ''),
+    ),
+) !!}
                 <br>
                 <b>{{ $formulaire?->adresse_etablessement ?? '-' }}</b>
             </div>
@@ -475,11 +480,13 @@
                     formation correspondant à la spécialité et au niveau indiqué dans le
                     contrat ;</li>
                 <li>Veiller au respect de l’assiduité de
-                    {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} ;</li>
+                    {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} ;
+                </li>
                 <li>Mettre à la disposition de l’ONFP les relevés de notes, factures et rapport d’exécution ;</li>
                 <li>Signaler tout manquement de
                     {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} (assiduité,
-                    résultats, discipline) ;</li>
+                    résultats, discipline) ;
+                </li>
                 <li>Faciliter les visites de contrôle de l’ONFP ;</li>
                 <li>Autoriser {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} à démarrer
                     les cours en absence de l’avance prévue à l’article 3 ;</li>
