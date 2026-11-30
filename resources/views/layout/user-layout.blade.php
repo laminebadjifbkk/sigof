@@ -7,7 +7,7 @@
     <script>
         window.dataLayer = window.dataLayer || [];
 
-        function gtag() {
+        function gtag() {8
             dataLayer.push(arguments);
         }
         gtag('js', new Date());
@@ -1724,6 +1724,18 @@
 
         .Téléchargé {
             background-color: #28a745;
+            color: #ffffff;
+            padding: 6px 12px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        .Imprimé {
+            background-color: #ff9966;
             color: #ffffff;
             padding: 6px 12px;
             text-align: center;
