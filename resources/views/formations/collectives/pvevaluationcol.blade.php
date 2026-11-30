@@ -15,7 +15,7 @@
             padding: 30px;
             font-size: 12px;
             line-height: 20px;
-            color:rgb(0, 0, 0);
+            color: rgb(0, 0, 0);
             ;
         }
 
@@ -211,13 +211,18 @@
 </head>
 
 <body>
+    {{-- <h6 valign="top" style="text-align: center;">
+        <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/entete_lettre_mission.png'))) }}"
+            style="width: 100%; max-width: 300px" />
+    </h6> --}}
     <div style="text-align: center; font-size: 10px; line-height: 13px;">
         <b>REPUBLIQUE DU SENEGAL<br></b>
         Un Peuple - Un But - Une Foi<br>
         <b>********<br>
             MINISTERE DE L'EMPLOI ET DE LA FORMATION PROFESSIONNELLE ET TECHNIQUE<br>
             <br>
-            {{-- <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
+            {{-- <img
+                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
                 style="width: 100%; max-width: 180px" /> --}}
             <div>
                 <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
@@ -225,6 +230,7 @@
             </div>
         </b>
     </div>
+
     <div class="invoice-box"
         style="font-size: {{ $compact ? '9px' : '11px' }}; line-height: {{ $compact ? '11px' : '15px' }};">
         <div class="table-responsive">
@@ -277,9 +283,10 @@
                         </td>
                     </tr>
                     <tr class="heading">
-                        {{--  <td colspan="7">
-                        <b>{{ __('Ingénieur en charge : ') }}</b>{{ $formation?->ingenieur?->name . '(' . $formation?->ingenieur?->initiale . ')' }}
-                    </td> --}}
+                        {{-- <td colspan="7">
+                            <b>{{ __('Ingénieur en charge : ') }}</b>{{ $formation?->ingenieur?->name . '(' .
+                            $formation?->ingenieur?->initiale . ')' }}
+                        </td> --}}
                         <td rowspan="2" class="item" style="text-align: center; width: 2%;"><b>N°</b></td>
                         <td rowspan="2" class="item" style="text-align: center; width: 10%;"><b>N° CIN</b></td>
                         <td rowspan="2" class="item" style="text-align: center; width: 5%;"><b>Civilité</b></td>
@@ -324,72 +331,72 @@
                 {{-- <td colspan="3" style="padding: 0 0 1mm 0;">
                     <b><u>SIGNATURE DES MEMBRES DU JURY</u></b>
                     @if ($dateSignature)
-                        <span style="float: right; font-style: italic">
-                            {{ 'Fait à ' . remove_accents_uppercase($formation?->lieu ?? '') . ', le ' . $dateSignature->translatedFormat('d F Y') }}
-                        </span>
+                    <span style="float: right; font-style: italic">
+                        {{ 'Fait à ' . remove_accents_uppercase($formation?->lieu ?? '') . ', le ' .
+                        $dateSignature->translatedFormat('d F Y') }}
+                    </span>
                     @endif
                     <table style="width: 100%; border-collapse: collapse; margin-top: 1mm;">
                         @foreach ($evaluateurs->chunk(4) as $groupe)
-                            <tr>
-                                @foreach ($groupe as $personne)
-                                    <td style="width: 33%; vertical-align: top; padding: 0 3mm; border: none;">
-                                        <strong>{{ $personne->name }} {{ $personne->lastname }}</strong>
+                        <tr>
+                            @foreach ($groupe as $personne)
+                            <td style="width: 33%; vertical-align: top; padding: 0 3mm; border: none;">
+                                <strong>{{ $personne->name }} {{ $personne->lastname }}</strong>
 
-                                        @if (!empty($personne->fonction))
-                                            <br>
-                                            <em>{{ $personne->fonction }}</em>
-                                        @endif
-                                    </td>
-                                @endforeach
+                                @if (!empty($personne->fonction))
+                                <br>
+                                <em>{{ $personne->fonction }}</em>
+                                @endif
+                            </td>
+                            @endforeach
 
-                                @for ($i = $groupe->count(); $i < 4; $i++)
-                                    <td style="width: 33%; border: none;"></td>
-                                @endfor
-                            </tr>
-                        @endforeach
-                    </table>
-                </td> --}}
-
-                <td colspan="3" style="padding: 0 0 1mm 0;">
-                    <b><u>SIGNATURE DES MEMBRES DU JURY</u></b>
-
-                    @if ($dateSignature)
-                        <span style="float: right; font-style: italic">
-                            {{ 'Fait à ' . remove_accents_uppercase($formation?->lieu ?? '') . ', le ' . $dateSignature->translatedFormat('d F Y') }}
-                        </span>
-                    @endif
-
-                    <table style="width: 100%; border-collapse: collapse; margin-top: 3mm;">
-                        @foreach ($evaluateurs->chunk(3) as $groupe)
-                            <tr>
-                                @foreach ($groupe as $personne)
-                                    <td
-                                        style="
-                        width: 33.33%;
-                        vertical-align: top;
-                        padding: 2mm 3mm 20mm 3mm;
-                        border: none;
-                    ">
-                                        <strong>
-                                            {{ $personne->name }} {{ $personne->lastname }}
-                                        </strong>
-
-                                        @if (!empty($personne->fonction))
-                                            <br>
-                                            <em>{{ $personne->fonction }}</em>
-                                        @endif
-                                    </td>
-                                @endforeach
-
-                                @for ($i = $groupe->count(); $i < 3; $i++)
-                                    <td style="width: 33.33%; border: none;"></td>
-                                @endfor
-                            </tr>
-                        @endforeach
-                    </table>
+                            @for ($i = $groupe->count(); $i < 4; $i++) <td style="width: 33%; border: none;">
                 </td>
-
+                @endfor
             </tr>
+            @endforeach
+        </table>
+        </td> --}}
+
+        <td colspan="3" style="padding: 0 0 1mm 0;">
+            <b><u>SIGNATURE DES MEMBRES DU JURY</u></b>
+
+            @if ($dateSignature)
+                <span style="float: right; font-style: italic">
+                    {{ 'Fait à ' . remove_accents_uppercase($formation?->lieu ?? '') . ', le ' . $dateSignature->translatedFormat('d F Y') }}
+                </span>
+            @endif
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 3mm;">
+                @foreach ($evaluateurs->chunk(3) as $groupe)
+                    <tr>
+                        @foreach ($groupe as $personne)
+                            <td style="
+                                        width: 33.33%;
+                                        vertical-align: top;
+                                        padding: 2mm 3mm 20mm 3mm;
+                                        border: none;
+                                    ">
+                                <strong>
+                                    {{ $personne->name }} {{ $personne->lastname }}
+                                </strong>
+
+                                @if (!empty($personne->fonction))
+                                    <br>
+                                    <em>{{ $personne->fonction }}</em>
+                                @endif
+                            </td>
+                        @endforeach
+
+                        @for ($i = $groupe->count(); $i < 3; $i++)
+                            <td style="width: 33.33%; border: none;"></td>
+                        @endfor
+                    </tr>
+                @endforeach
+            </table>
+        </td>
+
+        </tr>
         </table>
     </div>
 
