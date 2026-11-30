@@ -5,7 +5,8 @@
     <meta charset="utf-8" />
     {{-- <title>{{ $title }}</title> --}}
     <title>Lettre de prise en charge de
-        {{ format_proper_name($formulaire->prenom) . ' ' . remove_accents_uppercase($formulaire->nom) }} </title>
+        {{ format_proper_name($formulaire->prenom) . ' ' . remove_accents_uppercase($formulaire->nom) }}
+    </title>
 
     <!-- Favicons -->
     <link href="{{ asset('assets/img/favicon-32x32.png') }}" rel="icon">
@@ -218,11 +219,16 @@
             </div>
 
 
-            {{-- <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
+            {{-- <img
+                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
                 style="width: 340px; margin-top: 10px;"> --}}
 
+            {{-- <img
+                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
+                style="width:100px;"> --}}
+
             <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
-                style="width:100px;">
+                style="width:100px; margin-left: 4.2cm;">
 
             <div style="text-align:right;">
                 <strong><i>Directeur général</i></strong>
@@ -292,21 +298,21 @@
                 <b>A</b><br>
                 {{ $formulaire?->responsable_etablieement }}
                 @php
-                    $prefix = $formulaire?->autre_2 ?? '';
-                    $article = Str::startsWith($prefix, 'au') ? 'du' : 'de';
+                $prefix = $formulaire?->autre_2 ?? '';
+                $article = Str::startsWith($prefix, 'au') ? 'du' : 'de';
                 @endphp
                 {{ $article }}
                 {!! nl2br(
-                    e(
-                        $formulaire->nom_etablissement .
-                            ' (' .
-                            str_replace(
-                                ["l'", 'à ', 'au '], // valeurs à supprimer
-                                '',
-                                $formulaire?->autre_2,
-                            ) .
-                            ')',
-                    ),
+                e(
+                $formulaire->nom_etablissement .
+                ' (' .
+                str_replace(
+                ["l'", 'à ', 'au '], // valeurs à supprimer
+                '',
+                $formulaire?->autre_2,
+                ) .
+                ')',
+                ),
                 ) !!}
                 <br>
                 <b>{{ $formulaire?->adresse_etablessement ?? '-' }}</b>
@@ -323,14 +329,14 @@
                 {{ $article }}
 
                 {!! nl2br(
-                    e(
-                        $formulaire->nom_etablissement .
-                            // ajouter uniquement si autre_2 est différent de nom_etablissement
-                            ($formulaire?->autre_2 && $formulaire?->autre_2 !== 'au'
-                                ? ' (' . str_replace(["l'", 'à ', 'au '], '', $formulaire?->autre_2) . ')'
-                                : ''),
-                    ),
-                ) !!}
+    e(
+        $formulaire->nom_etablissement .
+            // ajouter uniquement si autre_2 est différent de nom_etablissement
+        ($formulaire?->autre_2 && $formulaire?->autre_2 !== 'au'
+            ? ' (' . str_replace(["l'", 'à ', 'au '], '', $formulaire?->autre_2) . ')'
+            : ''),
+    ),
+) !!}
 
                 <br>
                 <b>{{ $formulaire?->adresse_etablessement ?? '-' }}</b>
