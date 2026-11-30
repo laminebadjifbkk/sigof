@@ -226,6 +226,10 @@
                                                 {{ old('statut_certificat', $formulaire->statut_certificat) == 'Téléchargé' ? 'selected' : '' }}>
                                                 Téléchargé
                                             </option>
+                                            <option value="Imprimé"
+                                                {{ old('statut_certificat', $formulaire->statut_certificat) == 'Imprimé' ? 'selected' : '' }}>
+                                                Imprimé
+                                            </option>
                                             <option value=""
                                                 {{ old('statut_certificat', $formulaire->statut_certificat) == 'Aucun' ? 'selected' : '' }}>
                                                 Aucun
