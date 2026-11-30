@@ -5,7 +5,8 @@
     <meta charset="utf-8" />
     {{-- <title>{{ $title }}</title> --}}
     <title>Contrats de prise en charge de
-        {{ format_proper_name($formulaire->prenom) . ' ' . remove_accents_uppercase($formulaire->nom) }} </title>
+        {{ format_proper_name($formulaire->prenom) . ' ' . remove_accents_uppercase($formulaire->nom) }}
+    </title>
 
     <!-- Favicons -->
     <link href="{{ asset('assets/img/favicon-32x32.png') }}" rel="icon">
@@ -223,8 +224,12 @@
                 <div style="clear:both;"></div>
             </div>
 
-            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
-                style="width: 340px; margin-top: 10px;">
+            {{-- <img
+                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
+                style="width: 340px; margin-top: 10px;"> --}}
+
+            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
+                style="width:100px;">
 
             <br>
 
@@ -250,13 +255,13 @@
             <p style="margin:0;margin-bottom:10px;  line-height:1;">
                 <b>
                     {{-- {{ $formulaire?->nom_etablissement .
-                        ' (' .
-                        str_replace(
-                            ["l'", 'à ', 'au '], // valeurs à supprimer
-                            '',
-                            $formulaire?->autre_2,
-                        ) .
-                        ')' }} --}}
+                    ' (' .
+                    str_replace(
+                    ["l'", 'à ', 'au '], // valeurs à supprimer
+                    '',
+                    $formulaire?->autre_2,
+                    ) .
+                    ')' }} --}}
                     <b>
                         {{ $nomEtablissement }}
                         @if ($autre2 && $autre2 !== 'au')
@@ -286,8 +291,8 @@
             <p style="text-align: justify; margin:0; line-height:1;">
                 Pour l’année académique <b>2025-2026</b>, l’ONFP confie
                 {{ $formulaire?->autre_2 && $formulaire?->autre_2 !== 'au'
-                    ? $formulaire?->autre_2
-                    : 'au ' . $formulaire->nom_etablissement }},
+    ? $formulaire?->autre_2
+    : 'au ' . $formulaire->nom_etablissement }},
                 qui accepte, la formation d'un(e) {{ $formulaire?->autre_1 ?? '-' }},
                 conformément aux indications du tableau suivant :
             </p>
@@ -343,11 +348,13 @@
                     formation correspondant à la spécialité et au niveau indiqué dans le
                     contrat ;</li>
                 <li>Veiller au respect de l’assiduité de
-                    {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} ;</li>
+                    {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} ;
+                </li>
                 <li>Mettre à la disposition de l’ONFP les relevés de notes, factures et rapport d’exécution ;</li>
                 <li>Signaler tout manquement de
                     {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} (assiduité,
-                    résultats, discipline) ;</li>
+                    résultats, discipline) ;
+                </li>
                 <li>Faciliter les visites de contrôle de l’ONFP ;</li>
                 <li>Autoriser {{ 'l\'' . $formulaire?->autre_1 ?? '-' }} à démarrer
                     les cours en absence de l’avance prévue à l’article 3 ;</li>
