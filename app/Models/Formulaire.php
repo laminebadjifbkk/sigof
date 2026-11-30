@@ -99,7 +99,7 @@ class Formulaire extends Model
 
     public function updatedByUser()
     {
-        return $this->belongsTo(User::class, 'update_by');
+        return $this->belongsTo(User::class, 'updated_by');
     }
 
     public function createdByUser()

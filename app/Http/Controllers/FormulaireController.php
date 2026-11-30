@@ -1276,7 +1276,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
 
             // Mettre à jour le modèle
             $formulaire->update([
-                'statut_certificat' => 'Téléchargé',
+                'statut_certificat' => 'Imprimé',
                 'update_by' => Auth::user()->id,
             ]);
 
