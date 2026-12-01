@@ -274,7 +274,7 @@ class ProfileController extends Controller
         }
         // Dates
         $start = Carbon::create(2026, 11, 20, 8, 0);
-        $end   = Carbon::create(2026, 11, 30, 17, 0);
+        $end   = Carbon::create(2026, 12, 10, 17, 0);
         $showButton = Carbon::now()->between($start, $end);
 
         // Projets
