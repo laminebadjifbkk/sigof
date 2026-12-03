@@ -19,7 +19,7 @@
             <form method="GET" class="row g-2 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label">Article</label>
-                    <select name="article_id" class="form-select">
+                    <select name="article_id" class="form-select form-select-sm">
                         <option value="">Tous les articles</option>
                         @foreach($articles as $article)
                             <option value="{{ $article->id }}" @selected(request('article_id') == $article->id)>
@@ -30,7 +30,7 @@
                 </div>
                 <div class="col-md-4">
                     <label class="form-label">Catégorie</label>
-                    <select name="categorie_id" class="form-select">
+                    <select name="categorie_id" class="form-select form-select-sm">
                         <option value="">Toutes les catégories</option>
                         @foreach($categories as $categorie)
                             <option value="{{ $categorie->id }}" @selected(request('categorie_id') == $categorie->id)>
@@ -40,8 +40,8 @@
                     </select>
                 </div>
                 <div class="col-md-4 d-flex gap-2">
-                    <button class="btn btn-primary">Filtrer</button>
-                    <a href="{{ route('support.stocks.rapports.alertes') }}" class="btn btn-outline-secondary">Effacer</a>
+                    <button class="btn btn-sm btn-primary">Filtrer</button>
+                    <a href="{{ route('support.stocks.rapports.alertes') }}" class="btn btn-sm btn-outline-secondary">Effacer</a>
                 </div>
             </form>
         </div>

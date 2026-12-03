@@ -14,13 +14,13 @@
 
         <div class="d-flex gap-2">
             <a href="{{ route('support.stocks.dashboard') }}"
-               class="btn btn-outline-secondary">
+               class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-arrow-left"></i> Tableau de bord
             </a>
 
             @can('support.stocks.manage')
                 <a href="{{ route('support.stocks.catalogue.create', $type) }}"
-                   class="btn btn-warning">
+                   class="btn btn-sm btn-warning">
                     <i class="bi bi-plus-circle"></i> Ajouter
                 </a>
             @endcan

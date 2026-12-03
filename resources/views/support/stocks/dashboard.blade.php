@@ -82,12 +82,12 @@
         </div>
 
         <div class="d-flex flex-wrap gap-2 mb-4">
-            <a href="{{ route('support.stocks.documents.index') }}" class="btn btn-primary">
+            <a href="{{ route('support.stocks.documents.index') }}" class="btn btn-sm btn-primary">
                 <i class="bi bi-file-earmark-text me-1"></i>
                 Documents de stock
             </a>
 
-            <a href="{{ route('support.stocks.catalogue.index', ['type' => 'articles']) }}" class="btn btn-outline-primary">
+            <a href="{{ route('support.stocks.catalogue.index', ['type' => 'articles']) }}" class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-box-seam me-1"></i>
                 Catalogue des articles
             </a>

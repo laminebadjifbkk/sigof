@@ -13,7 +13,7 @@
         </div>
 
         <a href="{{ route('support.stocks.catalogue.index', $type) }}"
-           class="btn btn-outline-secondary">
+           class="btn btn-sm btn-outline-secondary">
             <i class="bi bi-arrow-left"></i> Retour à la liste
         </a>
     </div>

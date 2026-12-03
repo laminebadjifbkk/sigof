@@ -83,7 +83,7 @@
 
                 <div class="col-lg-3 col-md-6">
                     <label class="form-label">Fournisseur</label>
-                    <select name="fournisseur_id" class="form-select">
+                    <select name="fournisseur_id" class="form-select form-select-sm">
                         <option value="">Tous les fournisseurs</option>
                         @foreach($fournisseurs as $fournisseur)
                             <option value="{{ $fournisseur->id }}"
@@ -96,7 +96,7 @@
 
                 <div class="col-lg-2 col-md-6">
                     <label class="form-label">Statut</label>
-                    <select name="statut" class="form-select">
+                    <select name="statut" class="form-select form-select-sm">
                         <option value="">Tous les statuts</option>
                         @foreach([
                             'BROUILLON' => 'Brouillon',
@@ -113,22 +113,22 @@
 
                 <div class="col-lg-2 col-md-6">
                     <label class="form-label">Date début</label>
-                    <input type="date" name="date_debut" class="form-control"
+                    <input type="date" name="date_debut" class="form-control form-control-sm"
                            value="{{ request('date_debut') }}">
                 </div>
 
                 <div class="col-lg-2 col-md-6">
                     <label class="form-label">Date fin</label>
-                    <input type="date" name="date_fin" class="form-control"
+                    <input type="date" name="date_fin" class="form-control form-control-sm"
                            value="{{ request('date_fin') }}">
                 </div>
 
                 <div class="col-lg-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-sm btn-primary">
                         <i class="bi bi-search"></i> Filtrer
                     </button>
                     <a href="{{ route('support.stocks.approvisionnements.index') }}"
-                       class="btn btn-outline-secondary">
+                       class="btn btn-sm btn-outline-secondary">
                         Réinitialiser
                     </a>
                 </div>

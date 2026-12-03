@@ -8,7 +8,7 @@
             <p class="text-muted mb-0">Suivi des opérations de comptage et de régularisation des stocks.</p>
         </div>
         @can('support.stocks.manage')
-            <a href="{{ route('support.stocks.inventaires.create') }}" class="btn btn-primary">
+            <a href="{{ route('support.stocks.inventaires.create') }}" class="btn btn-sm btn-primary">
                 <i class="fas fa-plus"></i> Nouvel inventaire
             </a>
         @endcan
@@ -22,12 +22,12 @@
         <div class="card-body">
             <form method="GET" class="row g-2">
                 <div class="col-md-6">
-                    <input type="text" name="recherche" class="form-control"
+                    <input type="text" name="recherche" class="form-control form-control-sm"
                            value="{{ request('recherche') }}"
                            placeholder="Référence ou libellé">
                 </div>
                 <div class="col-md-4">
-                    <select name="statut" class="form-control">
+                    <select name="statut" class="form-control form-control-sm">
                         <option value="">Tous les statuts</option>
                         @foreach(['BROUILLON','EN_COURS','EN_ATTENTE_VALIDATION','REJETEE','VALIDEE'] as $statut)
                             <option value="{{ $statut }}" @selected(request('statut') === $statut)>
@@ -37,8 +37,8 @@
                     </select>
                 </div>
                 <div class="col-md-2 d-flex gap-2">
-                    <button class="btn btn-primary w-100">Filtrer</button>
-                    <a href="{{ route('support.stocks.inventaires.index') }}" class="btn btn-light">Effacer</a>
+                    <button class="btn btn-sm btn-primary w-100">Filtrer</button>
+                    <a href="{{ route('support.stocks.inventaires.index') }}" class="btn btn-sm btn-light">Effacer</a>
                 </div>
             </form>
         </div>
