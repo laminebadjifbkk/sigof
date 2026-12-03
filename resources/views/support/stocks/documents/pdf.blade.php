@@ -41,7 +41,6 @@
             );
         }
 
-        $totalQuantite = $document->lignes->sum('quantite');
         $totalValeur = $document->lignes->sum('valeur_ligne');
     @endphp
 
@@ -162,7 +161,8 @@
                         {{ $ligne->article->unite->symbole ?? '—' }}
                     </td>
                     <td class="pdf-texte-droite">
-                        {{ number_format((float) $ligne->cout_unitaire, 4, ',', ' ') }}
+                        {{-- {{ number_format((float) $ligne->cout_unitaire, 4, ',', ' ') }} --}}
+                        {{ number_format((float) $ligne->cout_unitaire, 2, ',', ' ') }}
                     </td>
                     <td class="pdf-texte-droite">
                         {{ number_format((float) $ligne->valeur_ligne, 2, ',', ' ') }}
@@ -180,12 +180,9 @@
         @if($document->lignes->isNotEmpty())
             <tfoot>
                 <tr>
-                    <th colspan="3">TOTAL</th>
-                    <th class="pdf-texte-droite">
-                        {{ number_format((float) $totalQuantite, 3, ',', ' ') }}
+                    <th colspan="6" class="pdf-texte-droite">
+                        TOTAL GÉNÉRAL
                     </th>
-                    <th></th>
-                    <th></th>
                     <th class="pdf-texte-droite">
                         {{ number_format((float) $totalValeur, 2, ',', ' ') }} FCFA
                     </th>
@@ -207,14 +204,14 @@
                 <strong>Établi par</strong>
                 <br>
                 {{ trim(($document->createur->firstname ?? '') . ' ' . ($document->createur->name ?? '')) ?: '—' }}
-                <br><br><br>
+                <br><br>
                 __________________________
             </td>
             <td>
                 <strong>Validé par</strong>
                 <br>
                 {{ trim(($document->validateur->firstname ?? '') . ' ' . ($document->validateur->name ?? '')) ?: '—' }}
-                <br><br><br>
+                <br><br>
                 __________________________
             </td>
         </tr>

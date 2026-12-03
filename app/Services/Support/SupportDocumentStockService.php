@@ -685,11 +685,12 @@ class SupportDocumentStockService
             if (
                 !$origine->document
                 || $origine->document->type_document !== 'SORTIE'
+                || $origine->document->statut !== 'VALIDEE'
                 || (int) $origine->support_article_stock_id !==
                     (int) $article->id
             ) {
                 $this->erreur(
-                    'La ligne d’origine doit appartenir à une sortie du même article.'
+                    'La ligne d’origine doit appartenir à une sortie validée du même article.'
                 );
             }
         } elseif (!empty($donnees['support_ligne_origine_id'])) {
