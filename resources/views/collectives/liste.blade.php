@@ -175,9 +175,12 @@
             <table cellpadding="0" cellspacing="0" width="100%" style="border: none;">
                 <tbody>
                     <tr>
-                        <td valign="top" width="40%" style="text-align: left; border: none;">
-                            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
-                                style="width:100%; max-width:250px;" />
+                        <td valign="top" width="40%" style="border: none;">
+                            {{-- <img
+                                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/logo-onfp.jpg'))) }}"
+                                style="width:100%; max-width:250px;" /> --}}
+                            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
+                                style="width:20%;">
                         </td>
 
                         <td valign="top" width="60%" style="border:none;">
