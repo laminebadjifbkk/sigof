@@ -1872,6 +1872,7 @@
         .Retenu,
         .Retenue,
         .Sélectionné,
+        .Admis(e),
         .programmer,
         .commission,
         .démarrer,
