@@ -168,7 +168,7 @@
                                                             </a>
                                                         @else
                                                             <a href="{{ $url }}" target="_blank" class="document-file-link">
-                                                                📄 Voir le PDF
+                                                                📄 Télécharger le PDF
                                                             </a>
                                                         @endif
                                                     </div>
