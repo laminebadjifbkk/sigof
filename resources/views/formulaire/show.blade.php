@@ -24,7 +24,7 @@
                         <div class="card-header d-flex justify-content-between align-items-center">
                             <h5 class="mb-0">Détails de l’inscription</h5>
                             @can('generer-contrat-lettre-view')
-                                @if ($formulaire->statut === 'Sélectionné' || $formulaire->statut === 'liste attente' || $formulaire->statut === 'Validée')
+                                @if ($formulaire->statut === 'Sélectionné' || $formulaire->statut === 'liste attente' || $formulaire->statut === 'Validée' || $formulaire->statut === 'Admis(e)')
                                     <a href="{{ route('generer-lalettre.pdf', ['id' => $formulaire->id]) }}"
                                         class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-2"
                                         title="Télécharger les contrats et lettres en PDF" target="_blank">
