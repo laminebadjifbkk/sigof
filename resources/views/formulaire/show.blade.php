@@ -168,7 +168,7 @@
                                                             </a>
                                                         @else
                                                             <a href="{{ $url }}" target="_blank" class="document-file-link">
-                                                                📄 Télécharger le PDF
+                                                                📄 Voir le PDF
                                                             </a>
                                                         @endif
                                                     </div>
@@ -198,7 +198,7 @@
                                     @hasanyrole('super-admin|admin|DIOF|ADIOF|Ingenieur')
                                     <a href="{{ route('filesPrisencharge.merge', $formulaire->id) }}" target="_blank"
                                         class="btn btn-sm btn-primary">
-                                        <i class="bi bi-file-earmark-pdf"></i> Voir tout
+                                        <i class="bi bi-file-earmark-pdf"></i> Télécharger tout
                                     </a>
                                     @endhasanyrole
                                 </div>
