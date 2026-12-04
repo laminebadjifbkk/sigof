@@ -257,10 +257,10 @@ class ProfileController extends Controller
         $showChangeCertificat = false;
 
         if ($formulaire) {
-            if (in_array($formulaire->statut, ['Sélectionné', 'Validée'], true) && $formulaire->annee_scolaire === '2026-2027') {
+            if (in_array($formulaire->statut, ['Sélectionné', 'Validée', 'Admis(e)'], true) && $formulaire->annee_scolaire === '2026-2027') {
                 $showCard = true;
                 $statusMessage = "Félicitations, votre demande de prise en charge a été retenue !";
-            } elseif(in_array($formulaire->statut, ['Sélectionné', 'Validée', 'Admis(e)'], true) && $formulaire->annee_scolaire !== '2026-2027') {
+            } elseif(in_array($formulaire->statut, ['Sélectionné', 'Validée'], true) && $formulaire->annee_scolaire !== '2026-2027') {
                 $statusMessage = "Vous n'avez pas soumis une demande de prise en charge cette année.";
             } else {
                 $statusMessage = "Votre demande de prise en charge n'a pas été retenue.";
