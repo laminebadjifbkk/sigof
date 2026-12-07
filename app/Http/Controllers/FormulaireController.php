@@ -1177,8 +1177,8 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
                 $responsable = Str::lower($formulaire->responsable_etablissement ?? '');
 
                 $titre = match (true) {
-                    Str::contains($responsable, 'directrice générale') => 'La Directrice générale',
-                    Str::contains($responsable, 'directeur général')   => 'Le Directeur général',
+                    Str::contains($responsable, 'Madame la Directrice générale') => 'La Directrice générale',
+                    Str::contains($responsable, 'Monsieur le Directeur général')   => 'Le Directeur général',
                     Str::contains($responsable, 'directrice')          => 'La Directrice',
                     Str::contains($responsable, 'directeur')           => 'Le Directeur',
                     Str::contains($responsable, 'doyenne')             => 'La Doyenne',
@@ -1267,8 +1267,8 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
                 $responsable = Str::lower($formulaire->responsable_etablissement ?? '');
 
                 $titre = match (true) {
-                    Str::contains($responsable, 'directrice générale') => 'La Directrice générale',
-                    Str::contains($responsable, 'directeur général')   => 'Le Directeur général',
+                    Str::contains($responsable, 'Madame la Directrice générale') => 'La Directrice générale',
+                    Str::contains($responsable, 'Monsieur le Directeur général')   => 'Le Directeur général',
                     Str::contains($responsable, 'directrice')          => 'La Directrice',
                     Str::contains($responsable, 'directeur')           => 'Le Directeur',
                     Str::contains($responsable, 'doyenne')             => 'La Doyenne',
