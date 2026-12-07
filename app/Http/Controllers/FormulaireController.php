@@ -1156,7 +1156,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             $responsable = $formulaire->responsable_etablieement;
             if (Str::contains($responsable, 'général')) {
                 $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'générale')) {
+            } elseif (Str::contains($responsable, 'Directrice générale')) {
                 $titre = 'La Directrice générale';
             } elseif (Str::contains($responsable, 'Directeur')) {
                 $titre = 'Le Directeur';
@@ -1233,7 +1233,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             $responsable = $formulaire->responsable_etablieement;
             if (Str::contains($responsable, 'général')) {
                 $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'générale')) {
+            } elseif (Str::contains($responsable, 'Directrice générale')) {
                 $titre = 'La Directrice générale';
             } elseif (Str::contains($responsable, 'Directeur')) {
                 $titre = 'Le Directeur';
