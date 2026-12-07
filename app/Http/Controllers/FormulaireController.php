@@ -1150,14 +1150,12 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
     {
         try {
             // Récupérer le formulaire par ID
-            /* $formulaire = Formulaire::findOrFail($id);
+            $formulaire = Formulaire::findOrFail($id);
 
             // Logique pour déterminer le titre du responsable
             $responsable = $formulaire->responsable_etablieement;
             if (Str::contains($responsable, 'général')) {
                 $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'générale')) {
-                $titre = 'La Directrice générale';
             } elseif (Str::contains($responsable, 'Directeur')) {
                 $titre = 'Le Directeur';
             } elseif (Str::contains($responsable, 'Directrice')) {
@@ -1170,22 +1168,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
                 $titre = 'Le Proviseur';
             } else {
                 $titre = 'Le Responsable';
-            } */
-
-                $formulaire = Formulaire::findOrFail($id);
-
-                $responsable = Str::lower($formulaire->responsable_etablissement ?? '');
-
-                $titre = match (true) {
-                    Str::contains($responsable, 'Madame la Directrice générale') => 'La Directrice générale',
-                    Str::contains($responsable, 'Monsieur le Directeur général')   => 'Le Directeur général',
-                    Str::contains($responsable, 'directrice')          => 'La Directrice',
-                    Str::contains($responsable, 'directeur')           => 'Le Directeur',
-                    Str::contains($responsable, 'doyenne')             => 'La Doyenne',
-                    Str::contains($responsable, 'doyen')               => 'Le Doyen',
-                    Str::contains($responsable, 'proviseur')           => 'Le Proviseur',
-                    default                                            => 'Le Responsable',
-                };
+            }
 
             // Vérifier le statut
             /* if ($formulaire->statut, ['Sélectionné', 'liste attente']) {
@@ -1245,11 +1228,9 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             $autre2 = str_replace(["l'", 'à ', 'au '], '', $autre2);
 
             // Logique pour déterminer le titre du responsable
-            /* $responsable = $formulaire->responsable_etablieement;
+            $responsable = $formulaire->responsable_etablieement;
             if (Str::contains($responsable, 'général')) {
                 $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'générale')) {
-                $titre = 'La Directrice générale';
             } elseif (Str::contains($responsable, 'Directeur')) {
                 $titre = 'Le Directeur';
             } elseif (Str::contains($responsable, 'Directrice')) {
@@ -1262,20 +1243,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
                 $titre = 'Le Proviseur';
             } else {
                 $titre = 'Le Responsable';
-            } */
-
-                $responsable = Str::lower($formulaire->responsable_etablissement ?? '');
-
-                $titre = match (true) {
-                    Str::contains($responsable, 'Madame la Directrice générale') => 'La Directrice générale',
-                    Str::contains($responsable, 'Monsieur le Directeur général')   => 'Le Directeur général',
-                    Str::contains($responsable, 'directrice')          => 'La Directrice',
-                    Str::contains($responsable, 'directeur')           => 'Le Directeur',
-                    Str::contains($responsable, 'doyenne')             => 'La Doyenne',
-                    Str::contains($responsable, 'doyen')               => 'Le Doyen',
-                    Str::contains($responsable, 'proviseur')           => 'Le Proviseur',
-                    default                                            => 'Le Responsable',
-                };
+            }
 
             // Vérifier le statut
             /*  if ($formulaire->statut, ['Sélectionné', 'liste attente']) {
