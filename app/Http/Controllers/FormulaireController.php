@@ -1154,20 +1154,22 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
 
             // Logique pour déterminer le titre du responsable
             $responsable = $formulaire->responsable_etablieement;
-            if (Str::contains($responsable, 'Directeur général')) {
+            if (Str::contains($responsable, 'Monsieur le Directeur général')) {
                 $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'Directrice générale')) {
+            } elseif (Str::contains($responsable, 'Madame la Directrice générale')) {
                 $titre = 'La Directrice générale';
-            } elseif (Str::contains($responsable, 'Directeur')) {
+            } elseif (Str::contains($responsable, 'Monsieur le Directeur')) {
                 $titre = 'Le Directeur';
-            } elseif (Str::contains($responsable, 'Directrice')) {
+            } elseif (Str::contains($responsable, 'Madame la Directrice')) {
                 $titre = 'La Directrice';
-            } elseif (Str::contains($responsable, 'Doyen')) {
+            } elseif (Str::contains($responsable, 'Monsieur le Doyen')) {
                 $titre = 'Le Doyen';
-            } elseif (Str::contains($responsable, 'Doyenne')) {
+            } elseif (Str::contains($responsable, 'Madame la Doyenne')) {
                 $titre = 'La Doyenne';
-            } elseif (Str::contains($responsable, 'Proviseur')) {
+            } elseif (Str::contains($responsable, 'Monsieur le Proviseur')) {
                 $titre = 'Le Proviseur';
+            } elseif (Str::contains($responsable, 'Madame la Proviseur')) {
+                $titre = 'La Proviseur';
             } else {
                 $titre = 'Le Responsable';
             }
@@ -1233,7 +1235,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             $responsable = $formulaire->responsable_etablieement;
             if (Str::contains($responsable, 'Monsieur la Directeur général')) {
                 $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'Madame Directrice générale')) {
+            } elseif (Str::contains($responsable, 'Madame la Directrice générale')) {
                 $titre = 'La Directrice générale';
             } elseif (Str::contains($responsable, 'Monsieur le Directeur')) {
                 $titre = 'Le Directeur';
