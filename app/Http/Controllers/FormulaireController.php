@@ -1149,7 +1149,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
     public function exporterlalettrePDF($id)
     {
         try {
-            /* // Récupérer le formulaire par ID
+            // Récupérer le formulaire par ID
             $formulaire = Formulaire::findOrFail($id);
 
             // Logique pour déterminer le titre du responsable
@@ -1169,32 +1169,6 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             } elseif (Str::contains($responsable, 'Monsieur le Proviseur')) {
                 $titre = 'Le Proviseur';
             } elseif (Str::contains($responsable, 'Madame la Proviseur')) {
-                $titre = 'La Proviseur';
-            } else {
-                $titre = 'Le Responsable';
-            } */
-
-            // Récupérer le formulaire par ID
-            $formulaire = Formulaire::findOrFail($id);
-
-            // Logique pour déterminer le titre du responsable
-            $responsable = Str::lower($formulaire->responsable_etablissement ?? '');
-
-            if (Str::contains($responsable, 'monsieur le directeur général')) {
-                $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'madame la directrice générale')) {
-                $titre = 'La Directrice générale';
-            } elseif (Str::contains($responsable, 'monsieur le directeur')) {
-                $titre = 'Le Directeur';
-            } elseif (Str::contains($responsable, 'madame la directrice')) {
-                $titre = 'La Directrice';
-            } elseif (Str::contains($responsable, 'monsieur le doyen')) {
-                $titre = 'Le Doyen';
-            } elseif (Str::contains($responsable, 'madame la doyenne')) {
-                $titre = 'La Doyenne';
-            } elseif (Str::contains($responsable, 'monsieur le proviseur')) {
-                $titre = 'Le Proviseur';
-            } elseif (Str::contains($responsable, 'madame la proviseur')) { // couvre aussi « proviseure »
                 $titre = 'La Proviseure';
             } else {
                 $titre = 'Le Responsable';
@@ -1257,7 +1231,7 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             $autre2 = $formulaire?->autre_2 ?? '';
             $autre2 = str_replace(["l'", 'à ', 'au '], '', $autre2);
 
-            /* // Logique pour déterminer le titre du responsable
+            // Logique pour déterminer le titre du responsable
             $responsable = $formulaire->responsable_etablieement;
             if (Str::contains($responsable, 'Monsieur la Directeur général')) {
                 $titre = 'Le Directeur général';
@@ -1274,29 +1248,6 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
             } elseif (Str::contains($responsable, 'Monsieur la Proviseur')) {
                 $titre = 'Le Proviseur';
             } elseif (Str::contains($responsable, 'Madame la Proviseur')) {
-                $titre = 'La Proviseur';
-            } else {
-                $titre = 'Le Responsable';
-            } */
-
-            // Logique pour déterminer le titre du responsable
-            $responsable = Str::lower($formulaire->responsable_etablissement ?? '');
-
-            if (Str::contains($responsable, 'monsieur le directeur général')) {
-                $titre = 'Le Directeur général';
-            } elseif (Str::contains($responsable, 'madame la directrice générale')) {
-                $titre = 'La Directrice générale';
-            } elseif (Str::contains($responsable, 'monsieur le directeur')) {
-                $titre = 'Le Directeur';
-            } elseif (Str::contains($responsable, 'madame la directrice')) {
-                $titre = 'La Directrice';
-            } elseif (Str::contains($responsable, 'monsieur le doyen')) {
-                $titre = 'Le Doyen';
-            } elseif (Str::contains($responsable, 'madame la doyenne')) {
-                $titre = 'La Doyenne';
-            } elseif (Str::contains($responsable, 'monsieur le proviseur')) {
-                $titre = 'Le Proviseur';
-            } elseif (Str::contains($responsable, 'madame la proviseur')) { // couvre aussi « proviseure »
                 $titre = 'La Proviseure';
             } else {
                 $titre = 'Le Responsable';
