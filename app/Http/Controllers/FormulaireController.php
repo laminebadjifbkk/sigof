@@ -534,7 +534,7 @@ class FormulaireController extends Controller
             'orphelin' => 'nullable|string|max:10',
             'type_orphelin' => 'nullable|string|max:255',
             /* 'statut' => 'required|string|max:50',  */
-            'responsable_etablieement' => 'nullable|string|max:255',
+            /* 'responsable_etablieement' => 'nullable|string|max:255', */
             'adresse_etablessement' => 'nullable|string|max:255',
             'telephone_etablissement' => 'nullable|string|max:30',
             'annee_scolaire' => 'required',
@@ -550,6 +550,8 @@ class FormulaireController extends Controller
             'cv' => 'nullable|file|mimes:pdf,jpg,png|max:1024',
             'diplome' => 'nullable|file|mimes:pdf,jpg,png|max:1024',
             'certificat_file' => 'nullable|file|mimes:pdf,jpg,png|max:1024',
+
+            'responsable_etablieement' => ['required', Rule::in(array_keys(Formulaire::RESPONSABLES))],
         ]);
 
 

@@ -103,7 +103,47 @@ class Formulaire extends Model
     }
 
     public function createdByUser()
-{
-    return $this->belongsTo(User::class, 'created_by');
-}
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+
+    // Dans la classe
+    public const RESPONSABLES = [
+        'Monsieur le Directeur général'   => 'Le Directeur général',
+        'Madame la Directrice générale'   => 'La Directrice générale',
+        'Monsieur le Directeur'           => 'Le Directeur',
+        'Madame la Directrice'            => 'La Directrice',
+        'Monsieur le Doyen'               => 'Le Doyen',
+        'Madame la Doyenne'               => 'La Doyenne',
+        'Monsieur le Proviseur'           => 'Le Proviseur',
+        'Madame la Proviseure'            => 'La Proviseure',
+    ];
+
+    public function getTitreResponsableAttribute(): string
+    {
+        $texte = $this->normaliser($this->responsable_etablieement);
+        $madame = str_starts_with($texte, 'madame');
+
+        // L'ordre compte : « directeur général » avant « directeur »
+        $titres = [
+            '/\bdirect(eur|rice) generale?\b/' => ['Le Directeur général', 'La Directrice générale'],
+            '/\bdirect(eur|rice)\b/'           => ['Le Directeur', 'La Directrice'],
+            '/\bdoyen(ne)?\b/'                 => ['Le Doyen', 'La Doyenne'],
+            '/\bproviseure?\b/'                => ['Le Proviseur', 'La Proviseure'],
+        ];
+
+        foreach ($titres as $motif => [$masculin, $feminin]) {
+            if (preg_match($motif, $texte)) {
+                return $madame ? $feminin : $masculin;
+            }
+        }
+
+        return $madame ? 'La Responsable' : 'Le Responsable';
+    }
+
+    private function normaliser(?string $texte): string
+    {
+        return (string) Str::of($texte ?? '')->ascii()->lower()->squish();
+    }
 }

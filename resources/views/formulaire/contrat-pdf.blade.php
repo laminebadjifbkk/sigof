@@ -415,7 +415,7 @@
                     <div style="float:left; width:50%; text-align:left;">
                         <strong>Pour l’Établissement</strong><br><br><br><br><br><br><br>
                         <em style="font-style: italic; font-weight: normal;">
-                            {{ $titre }}
+                            {{ $formulaire?->titre_responsable  }}
                         </em>
                     </div>
 

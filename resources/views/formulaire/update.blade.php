@@ -161,13 +161,43 @@
                                 <div class="row g-3">
 
                                     {{-- Responsable établissement --}}
-                                    <div class="col-lg-4 col-md-4">
+                                    {{-- <div class="col-lg-4 col-md-4">
                                         <label class="form-label fw-semibold">Type responsable établissement</label>
                                         <input type="text" name="responsable_etablieement"
                                             class="form-control form-control-sm"
                                             placeholder="Ex : Monsieur le Directeur, Madame la Directrice, etc."
                                             value="{{ old('responsable_etablieement', $formulaire->responsable_etablieement) }}">
-                                    </div>
+                                    </div> --}}
+
+                                    {{-- Responsable établissement --}}
+                                <div class="col-lg-4 col-md-4">
+                                    <label for="responsable_etablieement" class="form-label fw-semibold">
+                                        Type responsable établissement
+                                    </label>
+
+                                    @php
+                                        // Retrouve la bonne option, même si l'ancienne saisie contenait une faute
+                                        $selection = old(
+                                            'responsable_etablieement',
+                                            array_search($formulaire->titre_responsable, \App\Models\Formulaire::RESPONSABLES, true) ?: ''
+                                        );
+                                    @endphp
+
+                                    <select name="responsable_etablieement" id="responsable_etablieement"
+                                        class="form-select form-select-sm @error('responsable_etablieement') is-invalid @enderror"
+                                        required>
+                                        <option value="">-- Choisir --</option>
+                                        @foreach (\App\Models\Formulaire::RESPONSABLES as $civilite => $titre)
+                                            <option value="{{ $civilite }}" @selected($selection === $civilite)>
+                                                {{ $civilite }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+
+                                    @error('responsable_etablieement')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
                                     {{-- Adresse établissement --}}
                                     <div class="col-lg-4 col-md-4">
