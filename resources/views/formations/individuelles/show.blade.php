@@ -1585,9 +1585,9 @@
                                                                         <!-- Voir / Ajouter bénéficiaires -->
                                                                         <form
                                                                             action="{{ route('formation.emargement.form', [
-                                                                                'idformation' => $formation->id,
-                                                                                'idmodule' => $formation->module->id,
-                                                                                'idlocalite' => $formation->departement->id,
+                                                                                'idformation' => $formation?->id,
+                                                                                'idmodule' => $formation?->module?->id,
+                                                                                'idlocalite' => $formation?->departement?->id,
                                                                             ]) }}"
                                                                             method="GET">
                                                                             @csrf
