@@ -70,7 +70,7 @@
                                     </li>
 
                                 </ul>
-                                
+
                                 <div class="tab-content pt-0">
                                     <div class="tab-pane fade profile-overview pt-3" id="profile-overview">
                                         <form method="post" action="#" enctype="multipart/form-data" class="row g-3">
@@ -156,7 +156,7 @@
                                                     <a class="btn btn-info btn-sm" title=""
                                                         href="{{ route('operateurs.show', $formation?->operateur?->id) }}"><i
                                                             class="bi bi-eye"></i></a>&nbsp;
-                                                    <a href="{{ url('formationoperateurs', ['$idformation' => $formation->id, '$idmodule' => $formation->module->id, '$idlocalite' => $formation->departement->region->id]) }}"
+                                                    <a href="{{ url('formationoperateurs', ['$idformation' => $formation?->id, '$idmodule' => $formation?->module?->id, '$idlocalite' => $formation?->departement?->region?->id]) }}"
                                                         class="btn btn-primary float-end btn-sm">
                                                         <i class="bi bi-pencil" title="Changer opérateur"></i> </a>
                                                 </h5>
