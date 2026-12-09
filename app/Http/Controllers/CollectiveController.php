@@ -591,7 +591,7 @@ class CollectiveController extends Controller
         $departement = Departement::where("nom", $request->input("departement"))->first();
         $regionid    = $departement->region->id;
 
-        $user = User::create([
+        /* $user = User::create([
             'name'      => $request->input('name'),
             'email'     => $request->input('email'),
             'username'  => $request->input('sigle'),
@@ -602,7 +602,39 @@ class CollectiveController extends Controller
 
         $user->save();
 
+        $user->assignRole('Demandeur'); */
+        // Rechercher un éventuel utilisateur supprimé
+        $user = User::withTrashed()
+            ->where('email', $request->input('email'))
+            ->first();
+
+        if ($user) {
+            // Restaurer le compte existant
+            if ($user->trashed()) {
+                $user->restore();
+            }
+
+            // Mettre à jour les informations du compte
+            $user->update([
+                'name'      => $request->input('name'),
+                'username'  => $request->input('sigle'),
+                'telephone' => $request->input('telephone'),
+                'adresse'   => $request->input('adresse'),
+            ]);
+        } else {
+            // Créer un nouveau compte si aucun compte n'existe
+            $user = User::create([
+                'name'      => $request->input('name'),
+                'email'     => $request->input('email'),
+                'username'  => $request->input('sigle'),
+                'telephone' => $request->input('telephone'),
+                'adresse'   => $request->input('adresse'),
+                'password'  => Hash::make($request->email),
+            ]);
+        }
+
         $user->assignRole('Demandeur');
+
         /* $user->assignRole('Collective'); */
 
         $collective = Collective::create([
