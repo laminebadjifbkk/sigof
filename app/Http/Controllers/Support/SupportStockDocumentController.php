@@ -554,6 +554,7 @@ class SupportStockDocumentController extends Controller
         return back()->with('success', 'Document soumis à validation.');
     }
 
+    
     public function valider(
         Request $request,
         int $id,
@@ -561,9 +562,18 @@ class SupportStockDocumentController extends Controller
     ) {
         $this->autoriser($request, 'support.stocks.movement');
 
-        $service->valider($id, (int) $request->user()->id);
+        try {
+            $service->valider($id, (int) $request->user()->id);
+        } catch (\InvalidArgumentException $e) {
+            throw ValidationException::withMessages([
+                'stock' => $e->getMessage(),
+            ]);
+        }
 
-        return back()->with('success', 'Document validé et mouvements appliqués au stock.');
+        return back()->with(
+            'success',
+            'Document validé et mouvements appliqués au stock.'
+        );
     }
 
     public function rejeter(
