@@ -585,4 +585,46 @@ class SupportStockDocumentController extends Controller
 
         return back()->with('success', 'Document rejeté. Son créateur pourra le corriger.');
     }
+
+        /**
+     * Annulation motivée d'un document de stock non validé.
+     */
+    public function annuler(
+        Request $request,
+        int $id,
+        SupportDocumentStockService $service
+    ) {
+        $document = SupportDocumentStock::query()->findOrFail($id);
+        $user = $request->user();
+
+        $estCreateur = (int) $document->user_create_id === (int) $user->id;
+
+        if (in_array($document->statut, ['BROUILLON', 'REJETEE'], true)) {
+            abort_unless($estCreateur, 403);
+            $this->autoriser($request, 'support.stocks.manage');
+        } elseif ($document->statut === 'EN_ATTENTE_VALIDATION') {
+            if ($estCreateur) {
+                $this->autoriser($request, 'support.stocks.manage');
+            } else {
+                $this->autoriser($request, 'support.stocks.movement');
+            }
+        } else {
+            abort(403, 'Ce document ne peut pas être annulé.');
+        }
+
+        $data = $request->validate([
+            'motif_annulation' => ['required', 'string', 'max:5000'],
+        ]);
+
+        $service->annuler(
+            $id,
+            $data['motif_annulation'],
+            (int) $user->id
+        );
+
+        return back()->with(
+            'success',
+            'Document annulé. Aucun mouvement de stock n’a été modifié.'
+        );
+    }
 }

@@ -31,6 +31,7 @@ class SupportDocumentStock extends Model
         'motif',
         'observations',
         'motif_rejet',
+        'motif_annulation',
     ];
 
     protected $casts = [

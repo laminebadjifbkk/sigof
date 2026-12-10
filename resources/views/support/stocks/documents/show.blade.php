@@ -23,6 +23,7 @@
                 'EN_ATTENTE_VALIDATION' => 'warning',
                 'VALIDEE' => 'success',
                 'REJETEE' => 'danger',
+                'ANNULEE' => 'dark',
             ];
 
             $totalValeur = $document->lignes->sum('valeur_ligne');
@@ -44,6 +45,23 @@
             if (!$destinataire && $document->ticket) {
                 $destinataire = 'Ticket : ' . ($document->ticket->reference ?? $document->ticket->id);
             }
+
+            $estCreateur = (int) $document->user_create_id === (int) auth()->id();
+
+            $peutAnnuler = in_array($document->statut, [
+                'BROUILLON',
+                'REJETEE',
+                'EN_ATTENTE_VALIDATION',
+            ], true) && (
+                (
+                    $estCreateur
+                    && auth()->user()->can('support.stocks.manage')
+                )
+                || (
+                    $document->statut === 'EN_ATTENTE_VALIDATION'
+                    && auth()->user()->can('support.stocks.movement')
+                )
+            );
         @endphp
 
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
@@ -129,6 +147,24 @@
             <div class="alert alert-success">
                 <i class="bi bi-check-circle me-1"></i>
                 Document validé. Les mouvements ont été appliqués au stock.
+            </div>
+        @endif
+
+        @if($document->statut === 'ANNULEE')
+            <div class="alert alert-dark">
+                <div class="fw-bold mb-2">
+                    <i class="bi bi-slash-circle me-1"></i>
+                    Document annulé
+                </div>
+
+                <div>
+                    <strong>Motif :</strong>
+                    {{ $document->motif_annulation ?: 'Aucun motif renseigné.' }}
+                </div>
+
+                <div class="small text-muted mt-2">
+                    Cette annulation n'a entraîné aucune modification des mouvements de stock.
+                </div>
             </div>
         @endif
 
@@ -590,6 +626,57 @@
                 </div>
             </div>
         @endif
+
+        {{-- Annulation du document --}}
+@if($peutAnnuler)
+    <div class="card border-0 shadow-sm border-start border-danger border-3 mb-4">
+        <div class="card-header bg-white py-3">
+            <strong class="text-danger">
+                <i class="bi bi-slash-circle me-2"></i>
+                Annulation du document
+            </strong>
+        </div>
+
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                L'annulation est définitive. Elle ne supprime aucune ligne
+                et ne modifie aucune quantité de stock.
+            </div>
+
+            <form method="POST"
+                action="{{ route('support.stocks.documents.annuler', $document->id) }}"
+                onsubmit="return confirm('Confirmer définitivement l’annulation de ce document ?')">
+
+                @csrf
+
+                <div class="mb-3">
+                    <label for="motif_annulation" class="form-label">
+                        Motif de l'annulation *
+                    </label>
+
+                    <textarea
+                        name="motif_annulation"
+                        id="motif_annulation"
+                        class="form-control"
+                        rows="3"
+                        maxlength="5000"
+                        required
+                        placeholder="Expliquez la raison de cette annulation...">{{ old('motif_annulation') }}</textarea>
+
+                    <small class="text-muted">
+                        5 000 caractères maximum.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-slash-circle me-1"></i>
+                    Annuler le document
+                </button>
+            </form>
+        </div>
+    </div>
+@endif
 
         {{-- Mouvements générés --}}
         @if($document->statut === 'VALIDEE')

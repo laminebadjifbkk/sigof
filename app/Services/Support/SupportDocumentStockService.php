@@ -477,6 +477,92 @@ class SupportDocumentStockService
     }
 
     /**
+     * Annulation motivée d'un document de stock non validé.
+     *
+     * Le créateur peut annuler son document.
+     * Un autre responsable habilité peut annuler un document en attente.
+     * Aucun mouvement de stock n'est appliqué ou supprimé.
+     */
+    public function annuler(
+        int|SupportDocumentStock $document,
+        string $motif,
+        ?int $userId = null
+    ): SupportDocumentStock {
+        $userId ??= (int) Auth::id();
+        $documentId = $this->identifier($document);
+        $motif = trim($motif);
+
+        if ($motif === '' || mb_strlen($motif) > 5000) {
+            $this->erreur(
+                'Le motif de l’annulation est obligatoire et limité à 5 000 caractères.'
+            );
+        }
+
+        return DB::transaction(function () use (
+            $documentId,
+            $motif,
+            $userId
+        ) {
+            $document = $this->verrouillerDocument($documentId);
+
+            if ($document->statut === 'VALIDEE') {
+                $this->erreur(
+                    'Un document validé ne peut pas être annulé. Un mouvement correctif est nécessaire.'
+                );
+            }
+
+            if ($document->statut === 'ANNULEE') {
+                $this->erreur('Ce document est déjà annulé.');
+            }
+
+            if (!in_array($document->statut, [
+                'BROUILLON',
+                'REJETEE',
+                'EN_ATTENTE_VALIDATION',
+            ], true)) {
+                $this->erreur('Le statut actuel ne permet pas l’annulation.');
+            }
+
+            $ancienStatut = $document->statut;
+
+            // Un document en brouillon ou rejeté ne peut être annulé
+            // que par son créateur.
+            if (in_array($ancienStatut, ['BROUILLON', 'REJETEE'], true)) {
+                $this->verifierCreateur($document, $userId);
+            }
+
+            // Pour EN_ATTENTE_VALIDATION :
+            // le contrôleur vérifiera l'habilitation du créateur
+            // ou celle du responsable disposant de support.stocks.movement.
+
+            $document->statut = 'ANNULEE';
+            $document->motif_annulation = $motif;
+            $document->save();
+
+            $this->historiqueService->enregistrer(
+                'DOCUMENT_STOCK',
+                (int) $document->id,
+                'ANNULATION',
+                "Annulation du document {$document->reference}.",
+                [
+                    'statut' => $ancienStatut,
+                ],
+                [
+                    'statut' => 'ANNULEE',
+                    'motif_annulation' => $motif,
+                ],
+                $userId
+            );
+
+            return $document->fresh([
+                'lignes',
+                'mouvements',
+                'createur',
+                'validateur',
+            ]);
+        }, 5);
+    }
+    /**
      * Validation et application atomique des mouvements.
      */
     public function valider(

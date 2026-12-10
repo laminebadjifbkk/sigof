@@ -1784,6 +1784,9 @@ Route::get('/prisenchargestatutregion/{statut}/{region}/{annee_scolaire}', [Form
                     Route::post('/{id}/soumettre', 'soumettre')->name('soumettre');
                     Route::post('/{id}/valider', 'valider')->name('valider');
                     Route::post('/{id}/rejeter', 'rejeter')->name('rejeter');
+                    Route::post('/{id}/annuler', 'annuler')
+                            ->whereNumber('id')
+                            ->name('annuler');
                 });
 
         });
