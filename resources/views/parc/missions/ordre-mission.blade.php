@@ -276,7 +276,7 @@
                         style="border-collapse: collapse; font-size:12pt;">
                         <tr>
                             <td width="40%">
-                                <b>Nombre de jours :</b> {{ $jours }} jour{{ $jours > 1 ? 's' : '' }}
+                                <b>Nombre de jours :</b> {{ $jours - 1 }} jour{{ $jours > 1 ? 's' : '' }}
                             </td>
                             <td width="60%">
                                 <b>Prénom(s) - Nom :</b> {{ $employee?->user?->firstname }}
