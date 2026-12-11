@@ -205,6 +205,7 @@ class SendEvaluationReminder extends Command
 
                 $emails = collect([
                     'lamine.badji@onfp.sn',
+                    'badjilaminefbkk@gmail.com',
                     /* 'dado.toure@onfp.sn',
                     'amsatou.paye@onfp.sn',
                     'SerigneMansourSy.FALL@onfp.sn',
