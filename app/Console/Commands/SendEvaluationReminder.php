@@ -205,14 +205,16 @@ class SendEvaluationReminder extends Command
 
                 $emails = collect([
                     'lamine.badji@onfp.sn',
-                    'badjilaminefbkk@gmail.com',
-                    /* 'dado.toure@onfp.sn',
+                    /* 'ouly.toure@onfp.sn', */
+                    'dado.toure@onfp.sn',
                     'amsatou.paye@onfp.sn',
                     'SerigneMansourSy.FALL@onfp.sn',
                     'MaimounaGadio.AW@onfp.sn',
                     'ramet.ndiaye@onfp.sn',
+                    /* 'ticana92@gmail.com', */
                     'ajaafatusaar@gmail.com',
                     'sambeboubacar@gmail.com',
+                    /* 'binamcheikhou@gmail.com', */
                     'seckseynabou27@gmail.com',
                     'seynabou.seck@onfp.sn',
                     'mamebigue.ciss@onfp.sn',
@@ -224,6 +226,7 @@ class SendEvaluationReminder extends Command
                     'kanealkhalifa94@gmail.com',
                     'luneba.ab@gmail.com',
                     'fatou.ba@onfp.sn',
+                    /* 'gueyesuntech3@gmail.com', */
                     'gibrile.faye@onfp.sn',
                     'mameawa.ndoye@onfp.sn',
 
@@ -231,9 +234,9 @@ class SendEvaluationReminder extends Command
                     data_get($formation, 'ingenieur.user.employee.direction.chef.user.email'),
 
                     // Ingénieur
-                    data_get($formation, 'ingenieur.user.email'), */
+                    data_get($formation, 'ingenieur.user.email'),
                 ])
-                    /* ->merge($formation->onfpevaluateurs?->pluck('email') ?? collect()) */
+                    ->merge($formation->onfpevaluateurs?->pluck('email') ?? collect())
                     ->filter(fn($email) => filled($email))
                     ->unique()
                     ->sort()
