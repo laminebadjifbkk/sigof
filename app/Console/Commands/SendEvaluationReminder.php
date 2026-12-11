@@ -232,7 +232,7 @@ class SendEvaluationReminder extends Command
                     // Ingénieur
                     data_get($formation, 'ingenieur.user.email'), */
                 ])
-                    ->merge($formation->onfpevaluateurs?->pluck('email') ?? collect())
+                    /* ->merge($formation->onfpevaluateurs?->pluck('email') ?? collect()) */
                     ->filter(fn($email) => filled($email))
                     ->unique()
                     ->sort()
