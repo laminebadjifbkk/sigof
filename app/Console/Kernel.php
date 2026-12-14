@@ -33,7 +33,7 @@ class Kernel extends ConsoleKernel
         foreach ([1, 5] as $day) {
             $schedule->command('groupes:verifier-vingt')->weeklyOn($day, '07:00'); // Lundi et Vendredi à 7h
         }
-        $schedule->command('notify:formation-start')->dailyAt('09:20'); // Informer les collègues du Démarre les formations prévues pour aujourd'hui à 08h35
+        $schedule->command('notify:formation-start')->dailyAt('14:12'); // Informer les collègues du Démarre les formations prévues pour aujourd'hui à 08h35
 
         $schedule->command('email:send-evaluation-reminders')->dailyAt('00:07'); //Informer les collègues de l'évaluation d'une formation
 
