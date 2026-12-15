@@ -86,7 +86,7 @@ class SendEvaluationReminder extends Command
     }
 } */
 
-namespace App\Console\Commands;
+/* namespace App\Console\Commands;
 
 use App\Models\Formation;
 use Illuminate\Console\Command;
@@ -106,9 +106,6 @@ class SendEvaluationReminder extends Command
 
         // Dates pour rappel
         $dates = [
-            /* 'dans 5 jours' => $now->copy()->addDays(5),
-            'dans 4 jours' => $now->copy()->addDays(4),
-            'dans 3 jours' => $now->copy()->addDays(3), */
             'dans 2 jours' => $now->copy()->addDays(2),
             'demain'       => $now->copy()->addDay(),
         ];
@@ -128,93 +125,17 @@ class SendEvaluationReminder extends Command
                 continue;
             }
 
-            /* foreach ($formations as $formation) {
-
-                // Destinataires
-                $emails = collect([
-                    'lamine.badji@onfp.sn',
-                    'ouly.toure@onfp.sn',
-                    'dado.toure@onfp.sn',
-                    'amsatou.paye@onfp.sn',
-                    //'bara.lo@onfp.sn',
-                    'SerigneMansourSy.FALL@onfp.sn',
-                    //'aissatou.deme@tresor.gouv.sn',
-                    'MaimounaGadio.AW@onfp.sn',
-                    'ramet.ndiaye@onfp.sn',
-                    'ticana92@gmail.com',
-                    'binamcheikhou@gmail.com',
-                    'seckseynabou27@gmail.com',
-                    'seynabou.seck@onfp.sn',
-                    'mamebigue.ciss@onfp.sn',
-                    'gorgui.ndiaye@onfp.sn',
-                    'mohamadou.soumare@onfp.sn',
-                    's.fall@onfp.sn',
-                    'a.drame@onfp.sn',
-                    'elhadjigorgui.diouf@onfp.sn',
-                    'kanealkhalifa94@gmail.com',
-                    'luneba.ab@gmail.com',
-                    'fatou.ba@onfp.sn',
-                    'gueyesuntech3@gmail.com',
-                    'gibrile.faye@onfp.sn',
-                    $formation?->ingenieur?->user?->email
-                ])
-                    ->merge($formation?->onfpevaluateurs?->pluck('email') ?? [])
-                    ->filter()
-                    ->unique()
-                    ->values();
-
-                if ($emails->isEmpty()) {
-                    $this->warn("Pas de destinataires pour la formation ID {$formation->id}");
-                    continue;
-                }
-
-                // 🔥 Génération HTML (IMPORTANT)
-                $htmlContent = view(
-                    'emails.evaluation-reminder-dec',
-                    [
-                        'formation' => $formation,
-                        'label' => $label
-                    ]
-                )->render();
-
-                // Sujet
-                $subject = "Rappel évaluation : {$formation->intitule} ({$label})";
-
-                foreach ($emails as $email) {
-
-                    try {
-
-                        $mailer->sendEmail(
-                            [
-                                'email' => $email,
-                                'name' => 'Destinataire'
-                            ],
-                            $subject,
-                            $htmlContent
-                        );
-
-                        $this->info("✔ Rappel envoyé à {$email}");
-                    } catch (\Exception $e) {
-
-                        $this->error("✖ Erreur {$email} : " . $e->getMessage());
-                    }
-                }
-            } */
-
             foreach ($formations as $formation) {
 
                 $emails = collect([
                     'lamine.badji@onfp.sn',
-                    /* 'ouly.toure@onfp.sn', */
                     'dado.toure@onfp.sn',
                     'amsatou.paye@onfp.sn',
                     'SerigneMansourSy.FALL@onfp.sn',
                     'MaimounaGadio.AW@onfp.sn',
                     'ramet.ndiaye@onfp.sn',
-                    /* 'ticana92@gmail.com', */
                     'ajaafatusaar@gmail.com',
                     'sambeboubacar@gmail.com',
-                    /* 'binamcheikhou@gmail.com', */
                     'seckseynabou27@gmail.com',
                     'seynabou.seck@onfp.sn',
                     'mamebigue.ciss@onfp.sn',
@@ -226,7 +147,6 @@ class SendEvaluationReminder extends Command
                     'kanealkhalifa94@gmail.com',
                     'luneba.ab@gmail.com',
                     'fatou.ba@onfp.sn',
-                    /* 'gueyesuntech3@gmail.com', */
                     'gibrile.faye@onfp.sn',
                     'mameawa.ndoye@onfp.sn',
 
@@ -278,6 +198,163 @@ class SendEvaluationReminder extends Command
         }
 
         $this->info("Processus terminé via Brevo.");
+
+        return Command::SUCCESS;
+    }
+} */
+
+
+namespace App\Console\Commands;
+
+use App\Models\Formation;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
+
+class SendEvaluationReminder extends Command
+{
+    protected $signature = 'email:send-evaluation-reminders';
+
+    protected $description = 'Envoie les rappels à la DEC pour les évaluations à venir via SMTP';
+
+    public function handle()
+    {
+        $now = now()->startOfDay();
+        $currentTime = now()->format('H:i');
+
+        // Dates des rappels
+        $dates = [
+            'dans 2 jours' => $now->copy()->addDays(2),
+            'demain'       => $now->copy()->addDay(),
+        ];
+
+        // Rappel le jour même à 08h10
+        if ($currentTime === '08:10') {
+            $dates["Aujourd'hui"] = $now->copy();
+        }
+
+        foreach ($dates as $label => $targetDate) {
+
+            $formations = Formation::with([
+                'ingenieur.user.employee.direction.chef.user',
+                'onfpevaluateurs',
+            ])
+                ->whereDate('date_pv', $targetDate->toDateString())
+                ->get();
+
+            if ($formations->isEmpty()) {
+                $this->info(
+                    "Aucune formation à évaluer le {$targetDate->format('d/m/Y')} ({$label})."
+                );
+
+                continue;
+            }
+
+            foreach ($formations as $formation) {
+
+                // Destinataires fixes et dynamiques
+                $emails = collect([
+                    'lamine.badji@onfp.sn',
+                    'dado.toure@onfp.sn',
+                    'amsatou.paye@onfp.sn',
+                    'SerigneMansourSy.FALL@onfp.sn',
+                    'MaimounaGadio.AW@onfp.sn',
+                    'ramet.ndiaye@onfp.sn',
+                    'ajaafatusaar@gmail.com',
+                    'sambeboubacar@gmail.com',
+                    'seckseynabou27@gmail.com',
+                    'seynabou.seck@onfp.sn',
+                    'mamebigue.ciss@onfp.sn',
+                    'gorgui.ndiaye@onfp.sn',
+                    'mohamadou.soumare@onfp.sn',
+                    's.fall@onfp.sn',
+                    'a.drame@onfp.sn',
+                    'elhadjigorgui.diouf@onfp.sn',
+                    'kanealkhalifa94@gmail.com',
+                    'luneba.ab@gmail.com',
+                    'fatou.ba@onfp.sn',
+                    'gibrile.faye@onfp.sn',
+                    'mameawa.ndoye@onfp.sn',
+
+                    // Chef de direction de l'ingénieur
+                    data_get(
+                        $formation,
+                        'ingenieur.user.employee.direction.chef.user.email'
+                    ),
+
+                    // Ingénieur de formation
+                    data_get($formation, 'ingenieur.user.email'),
+                ])
+                    ->merge(
+                        $formation->onfpevaluateurs?->pluck('email') ?? collect()
+                    )
+                    ->filter(fn ($email) => filled($email))
+                    ->map(fn ($email) => strtolower(trim($email)))
+                    ->filter(fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL))
+                    ->unique()
+                    ->sort()
+                    ->values();
+
+                if ($emails->isEmpty()) {
+                    $this->warn(
+                        "Aucun destinataire pour la formation #{$formation->id}"
+                    );
+
+                    continue;
+                }
+
+                // Sujet du courriel
+                $subject = sprintf(
+                    'Rappel évaluation : %s (%s)',
+                    $formation->intitule,
+                    $label
+                );
+
+                // Génération du contenu HTML
+                $htmlContent = view('emails.evaluation-reminder-dec', [
+                    'formation' => $formation,
+                    'label'     => $label,
+                ])->render();
+
+                // Envoi individuel via le SMTP Gmail configuré dans Laravel
+                foreach ($emails as $email) {
+                    try {
+                        Mail::html($htmlContent, function ($message) use (
+                            $email,
+                            $subject
+                        ) {
+                            $message
+                                ->to($email)
+                                ->subject($subject);
+                        });
+
+                        $this->info("✔ Rappel envoyé à {$email}");
+
+                    } catch (Throwable $e) {
+                        Log::error(
+                            'Erreur envoi rappel évaluation DEC',
+                            [
+                                'formation_id' => $formation->id,
+                                'destinataire' => $email,
+                                'label'        => $label,
+                                'erreur'       => $e->getMessage(),
+                            ]
+                        );
+
+                        $this->error(
+                            "✖ {$email} : {$e->getMessage()}"
+                        );
+                    }
+                }
+            }
+
+            $this->info(
+                "Rappels traités pour les évaluations du {$targetDate->format('d/m/Y')} ({$label})."
+            );
+        }
+
+        $this->info('Processus terminé via SMTP.');
 
         return Command::SUCCESS;
     }

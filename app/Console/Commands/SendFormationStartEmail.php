@@ -53,7 +53,7 @@ class SendFormationStartEmail extends Command
             // Destinataires fixes
             $defaultRecipients = collect([
                 'lamine.badji@onfp.sn',
-                /* 'dado.toure@onfp.sn',
+                'dado.toure@onfp.sn',
                 'amsatou.paye@onfp.sn',
                 'SerigneMansourSy.FALL@onfp.sn',
                 'MaimounaGadio.AW@onfp.sn',
@@ -72,7 +72,7 @@ class SendFormationStartEmail extends Command
                 'luneba.ab@gmail.com',
                 'fatou.ba@onfp.sn',
                 'gibrile.faye@onfp.sn',
-                'mameawa.ndoye@onfp.sn', */
+                'mameawa.ndoye@onfp.sn',
             ]);
 
             foreach ($formations as $formation) {
