@@ -772,6 +772,7 @@
                                                                 <th>NOM</th>
                                                                 <th width="10%">Date naissance</th>
                                                                 <th>Lieu de naissance</th>
+                                                                <th>Département</th>
                                                                 <th class="text-center">Telephone</th>
                                                                 <th>Niveau étude</th>
                                                                 {{-- Condition pour afficher la note ou la confirmation --}}
@@ -805,6 +806,9 @@
                                                                     </td>
                                                                     <td>
                                                                         {{ $individuelle?->user?->lieu_naissance }}
+                                                                    </td>
+                                                                    <td>
+                                                                        {{ $individuelle?->departement?->nom }}
                                                                     </td>
                                                                     <td class="text-center">
                                                                         {{ $individuelle?->user?->telephone }}
