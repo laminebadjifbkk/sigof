@@ -20,6 +20,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('backup:run')->dailyAt('02:00');   // Sauvegarde tous les jours à 2h du matin */
         $schedule->command('db:backup')->dailyAt('03:00');
         $schedule->command('formation:start')->dailyAt('08:00'); // Démarrage d'une formation, la metrre en statut en cours
+        $schedule->command('notify:formation-start')->dailyAt('16:15'); // Informer les collègues du Démarre les formations prévues pour aujourd'hui à 08h35
         /* $schedule->command('email:send-birthday')->dailyAt('00:00'); */
         //$schedule->command('email:send-finagrement')->dailyAt('08:00');
         /* $schedule->command('email:notify-end-agreements')->dailyAt('08:10'); */
@@ -33,7 +34,6 @@ class Kernel extends ConsoleKernel
         foreach ([1, 5] as $day) {
             $schedule->command('groupes:verifier-vingt')->weeklyOn($day, '07:00'); // Lundi et Vendredi à 7h
         }
-        $schedule->command('notify:formation-start')->dailyAt('14:12'); // Informer les collègues du Démarre les formations prévues pour aujourd'hui à 08h35
 
         $schedule->command('email:send-evaluation-reminders')->dailyAt('00:07'); //Informer les collègues de l'évaluation d'une formation
 
