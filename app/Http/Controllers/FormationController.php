@@ -4870,7 +4870,7 @@ class FormationController extends Controller
         ));
     }
 
-    public function generateRapportFormes(Request $request)
+    /* public function generateRapportFormes(Request $request)
     {
         $this->validate($request, [
             'from_date' => 'required|date',
@@ -4966,7 +4966,77 @@ class FormationController extends Controller
             'projets',
             'title'
         ));
-    }
+    } */
+
+        public function generateRapportFormes(Request $request)
+            {
+                $this->validate($request, [
+                    'from_date' => 'required|date',
+                    'to_date'   => 'required|date',
+                ]);
+
+                $from_date = date_format(date_create($request->from_date), 'd/m/Y');
+                $to_date   = date_format(date_create($request->to_date), 'd/m/Y');
+
+                $hasModule = ! empty($request->module);
+                $hasRegion = ! empty($request->region);
+                $hasProjet = ! empty($request->projet);
+
+                $query = Individuelle::query()
+                    ->join('formations', 'formations.id', 'individuelles.formations_id')
+                    ->select('individuelles.*')
+                    // Eager loading : evite les requetes N+1 dans la vue
+                    ->with(['user', 'module', 'region', 'projet', 'formation'])
+                    ->where('individuelles.statut', 'formé')
+                    ->whereBetween(DB::raw('DATE(formations.date_debut)'), [$request->from_date, $request->to_date]);
+
+                // Meme priorite de filtres que la version d'origine
+                if ($hasModule && $hasRegion && $hasProjet) {
+                    $module = Module::where('name', $request->module)->first();
+                    $region = Region::where('nom', $request->region)->first();
+                    $projet = Projet::where('name', $request->projet)->first();
+
+                    $query->where('individuelles.modules_id', 'LIKE', "%{$module?->id}%")
+                        ->where('individuelles.regions_id', $region?->id)
+                        ->where('individuelles.projets_id', $projet?->id);
+                } elseif ($hasRegion) {
+                    $region = Region::where('nom', $request->region)->first();
+
+                    $query->where('individuelles.regions_id', $region?->id);
+                } elseif ($hasProjet) {
+                    $projet = Projet::where('sigle', $request->projet)->first();
+
+                    $query->where('individuelles.projets_id', $projet?->id);
+                } elseif ($hasModule) {
+                    $module = Module::where('name', $request->module)->first();
+
+                    $query->where('individuelles.modules_id', 'LIKE', "%{$module?->id}%");
+                }
+
+                $formes = $query->get();
+                $count  = $formes->count();
+
+                // Titre (meme resultat qu'avant)
+                $periode = $from_date == $to_date
+                    ? 'le ' . $from_date
+                    : 'dans la période du ' . $from_date . ' au ' . $to_date;
+
+                if ($count == 1) {
+                    $title = $count . ' bénéficiaire formé ' . $periode;
+                } else {
+                    $suffixe = $from_date == $to_date ? 'formé' : 'formés';
+                    $title = $count . ' bénéficiaires ' . $suffixe . ' ' . $periode;
+                }
+
+                if ($request->module) {
+                    $title = $request->module . ' : ' . $title;
+                }
+
+                $regions = Region::get();
+                $projets = Projet::get();
+
+                return view('formes.rapports', compact('formes', 'regions', 'projets', 'title'));
+            }
 
     public function generateRapportFormesCollective(Request $request)
     {
