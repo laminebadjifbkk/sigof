@@ -81,7 +81,7 @@
                                                     <td>{{ $individuelle?->user?->telephone }}</td>
                                                     <td>{{ $individuelle?->module?->name }}</td>
                                                     <td>{{ $individuelle?->region?->nom }}</td>
-                                                    <td>{{ $individuelle?->region?->departement?->nom }}</td>
+                                                    <td>{{ $individuelle?->departement?->nom }}</td>
                                                     <td>{{ $individuelle?->projet?->sigle }}</td>
                                                     <td style="text-align: center">{{ $individuelle?->appreciation }}
                                                     </td>
