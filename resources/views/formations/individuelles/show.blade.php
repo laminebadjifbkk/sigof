@@ -779,7 +779,7 @@
                                                                 @if ($formation->statut === 'Terminée')
                                                                     <th class="text-center">Note</th>
                                                                 @else
-                                                                    <th>Confirmation</th>
+                                                                    {{-- <th>Confirmation</th> --}}
                                                                 @endif
                                                                 {{-- Masquer le suivi si la formation n'est pas encore Terminée --}}
                                                                 @if ($formation->statut === 'Terminée')
@@ -821,7 +821,7 @@
                                                                         <td class="text-center">
                                                                             {{ $individuelle?->note_obtenue ?? ' ' }}</td>
                                                                     @else
-                                                                        <td class="text-center">
+                                                                        {{-- <td class="text-center">
                                                                             <span
                                                                                 class="{{ $individuelle?->confirmation }}">{{ $individuelle?->confirmation ?? ' ' }}</span>
                                                                             @if (!empty($individuelle?->motif_declinaison))
@@ -832,7 +832,7 @@
                                                                                     <i class="bi bi-plus"></i> Voir
                                                                                 </button>
                                                                             @endif
-                                                                        </td>
+                                                                        </td> --}}
                                                                     @endif
                                                                     {{-- Masquer le suivi si la formation n'est pas encore Terminée --}}
                                                                     @if ($formation->statut === 'Terminée')
