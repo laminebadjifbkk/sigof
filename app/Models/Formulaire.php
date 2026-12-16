@@ -146,4 +146,11 @@ class Formulaire extends Model
     {
         return (string) Str::of($texte ?? '')->ascii()->lower()->squish();
     }
+
+    public function certificatModifiable(): bool
+{
+    // Aucun statut = premier téléversement, donc autorisé
+    return blank($this->statut_certificat)
+        || in_array($this->statut_certificat, ['Nouveau', 'Rejeté'], true);
+}
 }

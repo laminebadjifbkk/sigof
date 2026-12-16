@@ -61,7 +61,7 @@
 
                             {{-- Photo de profil avec bordure --}}
                             <a href="#" data-bs-toggle="modal" data-bs-target="#ShowProfilImage{{ $user?->id }}" class="profile-image-wrapper
-                   {{ $user?->last_activity && \Carbon\Carbon::parse($user?->last_activity)->diffInMinutes(now()) < 5
+                           {{ $user?->last_activity && \Carbon\Carbon::parse($user?->last_activity)->diffInMinutes(now()) < 5
         ? 'online'
         : 'offline' }}">
 
@@ -197,31 +197,59 @@
                                 <div>{!! $statusMessage !!}</div>
                             </div>
                         @endif
+                        @if (session('error'))
+                            <div class="alert alert-danger">{{ session('error') }}</div>
+                        @endif
                     </div>
 
                     {{-- Carte affichée uniquement si sélectionné --}}
                     @if ($showCard)
-                        <div class="card shadow-lg border-0 rounded-3">
+                        {{-- <div class="card shadow-lg border-0 rounded-3">
                             <div class="card-body text-center">
                                 <h5 class="card-title text-success fw-bold mb-3">
                                     Demande <span class="text-muted">| prise en charge</span>
                                 </h5>
 
                                 <div class="d-flex flex-column align-items-center">
-                                    {{-- <i class="bi bi-upload fs-1 text-primary mb-3"></i> --}}
-
-                                    {{-- Bouton normal --}}
                                     <a href="{{ route('formulaires.certificat.edit', $formulaire->id) }}"
                                         class="btn btn-outline-primary fw-bold">
                                         Téléverser votre certificat d'inscription
                                     </a>
 
-                                    {{-- Bouton changer si déjà téléversé et statut_certificat = Nouveau ou Rejeté --}}
                                     @if ($showChangeCertificat)
-                                        <a href="{{ route('formulaires.certificat.edit', $formulaire->id) }}"
-                                            class="btn btn-warning fw-bold mt-2">
-                                            🔄 Téléverser ou changer votre certificat
-                                        </a>
+                                    <a href="{{ route('formulaires.certificat.edit', $formulaire->id) }}"
+                                        class="btn btn-warning fw-bold mt-2">
+                                        🔄 Téléverser ou changer votre certificat
+                                    </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div> --}}
+
+                        <div class="card shadow-lg border-0 rounded-3">
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-success fw-bold mb-3">
+                                    Demande <span class="text-muted">| prise en charge</span>
+                                </h5>
+                                <div class="d-flex flex-column align-items-center">
+                                    @if ($formulaire->certificatModifiable())
+                                                @if ($formulaire->statut_certificat === 'Rejeté')
+                                                    <div class="alert alert-danger py-2">
+                                                        Votre certificat a été rejeté. Veuillez en téléverser un nouveau.
+                                                    </div>
+                                                @endif
+
+                                                <a href="{{ route('formulaires.certificat.edit', $formulaire->id) }}"
+                                                    class="btn {{ $formulaire->certificat_file ? 'btn-warning' : 'btn-outline-primary' }} fw-bold">
+                                                    {{ $formulaire->certificat_file
+                                        ? '🔄 Changer votre certificat'
+                                        : "Téléverser votre certificat d'inscription" }}
+                                                </a>
+                                    @else
+                                        <div class="alert alert-info mb-0">
+                                            Certificat au statut <strong>{{ $formulaire->statut_certificat }}</strong> :
+                                            il ne peut plus être modifié.
+                                        </div>
                                     @endif
                                 </div>
                             </div>

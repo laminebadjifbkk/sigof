@@ -1304,12 +1304,12 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
         return view('formulaire.certificat', compact('formulaire'));
     }
 
-    public function updateCertificat(Request $request, $id)
+    /* public function updateCertificat(Request $request, $id)
     {
         $formulaire = Formulaire::findOrFail($id);
         // Validation
         $request->validate([
-            'certificat_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048', // 📂 Upload du certificat
+            'certificat_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
         ]);
 
         if ($request->hasFile('certificat_file')) {
@@ -1345,5 +1345,48 @@ public function PrisenchargeExcel($statut, $annee_scolaire)
 
         return redirect()->route('formulaires.certificat.edit', $formulaire->id)
             ->with('status', 'Certificat d’inscription téléversé avec succès.');
-    }
+    } */
+
+            public function updateCertificat(Request $request, $id)
+                {
+                    $formulaire = Formulaire::findOrFail($id);
+
+                    // 🔒 Modification autorisée uniquement si le statut est Nouveau ou Rejeté
+                    if (! $formulaire->certificatModifiable()) {
+                        return redirect()->route('formulaires.certificat.edit', $formulaire->id)
+                            ->with('error', "Modification impossible : le certificat est au statut « {$formulaire->statut_certificat} ».");
+                    }
+
+                    $request->validate([
+                        'certificat_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+                    ]);
+
+                    $uploadedFile = $request->file('certificat_file');
+                    $ancienFichier = $formulaire->certificat_file;
+
+                    // Nettoyer le nom du fichier
+                    $nom = preg_replace('/[^A-Za-z0-9]/', '', pathinfo($uploadedFile->getClientOriginalName(), PATHINFO_FILENAME));
+                    $filename = 'Certificat_' . time() . '_' . $nom . '.' . $uploadedFile->extension();
+
+                    // Stocker le nouveau fichier (le dossier est créé automatiquement)
+                    $filePath = $uploadedFile->storeAs('certificats', $filename, 'public');
+
+                    if (! $filePath) {
+                        return back()->with('error', "Échec de l'enregistrement du fichier.");
+                    }
+
+                    $formulaire->update([
+                        'certificat_file'   => $filePath,
+                        'statut_certificat' => 'Nouveau',
+                        'users_id'          => Auth::id(),
+                    ]);
+
+                    // Supprimer l'ancien fichier seulement après la réussite de la mise à jour
+                    if ($ancienFichier && $ancienFichier !== $filePath) {
+                        Storage::disk('public')->delete($ancienFichier);
+                    }
+
+                    return redirect()->route('formulaires.certificat.edit', $formulaire->id)
+                        ->with('status', 'Certificat d’inscription téléversé avec succès.');
+                }
 }
