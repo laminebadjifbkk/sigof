@@ -247,7 +247,7 @@
                                                 </a>
                                     @else
                                         <div class="alert alert-info mb-0">
-                                            Certificat au statut <strong>{{ $formulaire->statut_certificat }}</strong> :
+                                            Votre certificat a été <strong>accepté</strong> :
                                             il ne peut plus être modifié.
                                         </div>
                                     @endif
