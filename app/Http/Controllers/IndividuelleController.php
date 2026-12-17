@@ -881,6 +881,7 @@ class IndividuelleController extends Controller
             'adresse'        => ['required', 'string', 'max:250'],
             'departement'    => ['required', 'string', 'max:250'],
             'module'         => ['required', 'string', 'max:250'],
+            'email' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
         ]);
 
         $validator->sometimes('cin', ['regex:/^[A-Z0-9]{13,14}$/i'], fn($i) => $i->type_piece === 'cni');
@@ -925,7 +926,7 @@ class IndividuelleController extends Controller
 
         DB::transaction(function () use ($data, $cin, $firstname, $lastname, $numero, $date_depot, $departement, $module) {
 
-            // 1) Création avec un email temporaire unique (l'id n'existe pas encore)
+            /* // 1) Création avec un email temporaire unique (l'id n'existe pas encore)
             $user = User::create([
                 'civilite'       => $data['civilite'],
                 'cin'            => $cin,
@@ -949,6 +950,37 @@ class IndividuelleController extends Controller
                 'email'    => $email,
                 'password' => Hash::make($email), // même comportement qu'avant (mot de passe = email)
             ]);
+
+            $user->assignRole('Demandeur'); */
+
+            // E-mail saisi (facultatif)
+            $emailSaisi = Str::lower(trim($data['email'] ?? ''));
+
+            // 1) Création avec l'e-mail saisi, sinon un e-mail temporaire unique
+            $user = User::create([
+                'civilite'       => $data['civilite'],
+                'cin'            => $cin,
+                'firstname'      => $firstname,
+                'name'           => $lastname,
+                'date_naissance' => Carbon::createFromFormat('d/m/Y', $data['date_naissance']),
+                'lieu_naissance' => remove_accents_uppercase($data['lieu_naissance']),
+                'email'          => $emailSaisi ?: 'tmp_' . Str::uuid() . '@tmp.local',
+                'telephone'      => $data['telephone'],
+                'adresse'        => $data['adresse'],
+                'password'       => Hash::make(Str::random(32)),
+                'created_by'     => Auth::id(),
+            ]);
+
+            // 2) Sans e-mail saisi : prenom.nom.id@domaine
+            $user->username = $data['lastname'] . $user->id;
+
+            if ($emailSaisi === '') {
+                $domain = config('app.email_domain', 'example.com');
+                $user->email = Str::slug($firstname . ' ' . $lastname, '.') . '.' . $user->id . '@' . $domain;
+                $user->password = Hash::make($user->email); // même comportement qu'avant
+            }
+
+            $user->save();
             $user->assignRole('Demandeur');
 
             // 3) Individuelle
@@ -975,6 +1007,17 @@ class IndividuelleController extends Controller
     });
     });
 
+        // Enregistrer le recto/verso dans la ligne CIN du bénéficiaire
+        $user = User::where('cin', $cin)->latest('id')->first();
+        $file = File::where('users_id', $user->id)->where('sigle', 'CIN')->first();
+
+        if ($file && empty($file->file)) {
+            $chemin = app(\App\Services\ScanPieceService::class)->finaliser($request->input('scan_token'));
+
+            if ($chemin) {
+                $file->update(['file' => $chemin, 'statut' => 'Nouveau']);
+            }
+        }
     Alert::success('Succès !', 'Enregistrement effectué avec succès.');
 
     return redirect()->back();

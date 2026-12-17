@@ -140,6 +140,8 @@ use App\Http\Controllers\Support\SupportStockCatalogueController;
 
 use App\Http\Controllers\VerificationPriseEnChargeController;
 
+use App\Http\Controllers\ScanPieceController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -1199,6 +1201,9 @@ Route::get('/prisenchargestatutregion/{statut}/{region}/{annee_scolaire}', [Form
         Route::post('/operateurs/{operateur}/change-user', [OperateurController::class, 'updateUser'])
             ->name('operateurs.update-user');
 
+        Route::get('individuelles/scan', [ScanPieceController::class, 'create'])->name('individuelles.scan');
+        Route::post('individuelles/scan/lire', [ScanPieceController::class, 'lire'])
+            ->middleware('throttle:10,1')->name('individuelles.scan.lire');
 
         /* Route::get('/pcharge', [FormulaireController::class, 'create'])->name('formulaire.create');
         Route::post('/pcharge', [FormulaireController::class, 'store'])->name('formulaire.store'); */
