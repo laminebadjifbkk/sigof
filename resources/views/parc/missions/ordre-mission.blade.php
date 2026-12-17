@@ -5,7 +5,8 @@
     <meta charset="utf-8" />
     {{-- <title>{{ $title }}</title> --}}
     <title>Ordres de missions
-        {{ format_proper_name($mission->reference) . ' ' . remove_accents_uppercase($mission->reference) }} </title>
+        {{ format_proper_name($mission->reference) . ' ' . remove_accents_uppercase($mission->reference) }}
+    </title>
 
     <!-- Favicons -->
     <link href="{{ asset('assets/img/favicon-32x32.png') }}" rel="icon">
@@ -275,8 +276,15 @@
                     <table class="table-no-border" width="100%" cellspacing="0" cellpadding="6"
                         style="border-collapse: collapse; font-size:12pt;">
                         <tr>
-                            <td width="40%">
+                            {{-- <td width="40%">
                                 <b>Nombre de jours :</b> {{ $jours }} jour{{ $jours > 1 ? 's' : '' }}
+                            </td> --}}
+                            <td width="40%">
+                                @php
+                                    $nuitees = max($jours - 1, 0);
+                                @endphp
+                                <b>Nombre de jours :</b> {{ $jours }} jour{{ $jours > 1 ? 's' : '' }}<br>
+                                <b>Nombre de nuitées :</b> {{ $nuitees }} nuitée{{ $nuitees > 1 ? 's' : '' }}
                             </td>
                             <td width="60%">
                                 <b>Prénom(s) - Nom :</b> {{ $employee?->user?->firstname }}
@@ -388,7 +396,7 @@
             <div style="width:100%; font-size:10pt;">
                 <div style="float:left; width:60%; text-align:left; line-height:1.1; font-size:10pt;">
 
-                    {{--  <!-- Lignes centrées -->
+                    {{-- <!-- Lignes centrées -->
                     <div style="text-align:center;">
                         <!-- Ligne 1 : complètement à gauche -->
                         <strong style="font-size:10pt; display:block;">
@@ -443,7 +451,8 @@
                 <div style="clear:both;"></div>
             </div>
 
-            {{-- <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
+            {{-- <img
+                src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('assets/img/ONFP_photo-profil_1080x1080.png'))) }}"
                 style="width: 100px; margin-top: 10px;"> --}}
 
             <div style="text-align:right;">
@@ -458,11 +467,11 @@
                 <table class="table-no-border" cellpadding="0" cellspacing="0"
                     style="font-size:12pt; border-collapse: collapse;">
                     {{-- <tr>
-                    <td width="30%" style="padding:2px 0;"><b>Ordre de mission :</b></td>
-                    <td width="70%" style="padding:2px 0;">
-                        {{ $mission->reference }}
-                    </td>
-                </tr> --}}
+                        <td width="30%" style="padding:2px 0;"><b>Ordre de mission :</b></td>
+                        <td width="70%" style="padding:2px 0;">
+                            {{ $mission->reference }}
+                        </td>
+                    </tr> --}}
                     <tr>
                         <td width="30%" style="padding:2px 0;"><b>Prénom(s) - Nom :</b></td>
                         <td width="70%">{{ $employee?->user?->firstname }} {{ $employee?->user?->name }}</td>
@@ -484,8 +493,7 @@
 
             <!-- ===== TABLE DES VISAS ===== -->
             <div class="table-responsive">
-                <table width="100%" cellpadding="10" cellspacing="0"
-                    style="border-collapse:collapse; font-size:12pt;">
+                <table width="100%" cellpadding="10" cellspacing="0" style="border-collapse:collapse; font-size:12pt;">
 
                     @for ($i = 1; $i <= 3; $i++)
                         <!-- ENTÊTE RÉPÉTÉ -->
