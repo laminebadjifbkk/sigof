@@ -59,55 +59,55 @@ Nous vous prions de bien vouloir les transmettre directement via votre messageri
 namespace App\Http\Controllers;
 
 use App\Models\Formation;
-use App\Services\BrevoMailer;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use RealRashid\SweetAlert\Facades\Alert;
+use Throwable;
 
 class FormationStartController extends Controller
 {
     public function send(Formation $formation)
     {
-
         // Vérifier que la date de début est renseignée
         if (empty($formation->date_debut)) {
+            Alert::error(
+                'Désolé !',
+                "La date de démarrage de la formation n'est pas renseignée."
+            );
 
-            Alert::error('Désolé !', "La date de démarrage de la formation n\'est pas renseignée.");
             return redirect()->back();
-            /* return back()->with('error', 'La date de démarrage de la formation n\'est pas renseignée.'); */
         }
 
         // Vérifier que la date de début est atteinte
         if ($formation->date_debut->isFuture()) {
-
             Alert::error(
                 'Désolé !',
                 "Vous ne pouvez pas mettre cette formation en cours tant que sa date de démarrage ({$formation->date_debut->format('d/m/Y')}) n'est pas encore arrivée."
             );
 
             return redirect()->back();
-            /* return back()->with(
-                'error',
-                'Vous ne pouvez pas mettre cette formation en cours tant que sa date de démarrage ('
-                    . $formation->date_debut->format('d/m/Y')
-                    . ') n\'est pas encore arrivée.'
-            ); */
         }
 
-        $mailer = app(BrevoMailer::class);
+        // Charger les relations nécessaires
+        $formation->loadMissing([
+            'ingenieur.user.employee.direction.chef.user',
+            'onfpevaluateurs',
+            'module',
+            'collectivemodule',
+        ]);
 
-        $label = "";
+        $label = '';
 
+        // Destinataires fixes
         $defaultEmails = [
             'lamine.badji@onfp.sn',
-            /* 'ouly.toure@onfp.sn', */
             'dado.toure@onfp.sn',
             'amsatou.paye@onfp.sn',
             'SerigneMansourSy.FALL@onfp.sn',
             'MaimounaGadio.AW@onfp.sn',
             'ramet.ndiaye@onfp.sn',
-            /* 'ticana92@gmail.com', */
             'ajaafatusaar@gmail.com',
             'sambeboubacar@gmail.com',
-            /* 'binamcheikhou@gmail.com', */
             'seckseynabou27@gmail.com',
             'seynabou.seck@onfp.sn',
             'mamebigue.ciss@onfp.sn',
@@ -118,53 +118,96 @@ class FormationStartController extends Controller
             'kanealkhalifa94@gmail.com',
             'luneba.ab@gmail.com',
             'fatou.ba@onfp.sn',
-            /* 'gueyesuntech3@gmail.com', */
             'gibrile.faye@onfp.sn',
             'mameawa.ndoye@onfp.sn',
         ];
 
+        // Destinataires fixes et dynamiques
         $emails = collect($defaultEmails)
             ->merge([
                 data_get($formation, 'ingenieur.user.email'),
-                data_get($formation, 'ingenieur.user.employee.direction.chef.user.email'),
+                data_get(
+                    $formation,
+                    'ingenieur.user.employee.direction.chef.user.email'
+                ),
             ])
-
-            ->merge($formation->onfpevaluateurs?->pluck('email') ?? collect())
-            ->filter()
-            ->map(fn($email) => strtolower(trim($email)))
+            ->merge(
+                $formation->onfpevaluateurs?->pluck('email') ?? collect()
+            )
+            ->filter(fn ($email) => filled($email))
+            ->map(fn ($email) => strtolower(trim($email)))
+            ->filter(fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL))
             ->unique()
             ->values();
 
+        if ($emails->isEmpty()) {
+            Alert::error(
+                'Erreur',
+                'Aucun destinataire valide pour cette formation.'
+            );
+
+            return redirect()->back();
+        }
+
+        // Déterminer le module
         $moduleName = data_get($formation, 'module.name')
             ?? data_get($formation, 'collectivemodule.module')
             ?? 'Module non défini';
 
+        // Générer le contenu HTML
         $htmlContent = view('emails.formation-start', [
             'formation' => $formation,
-            'label' => $label
+            'label'     => $label,
         ])->render();
 
+        $subject = "Démarrage formation : {$moduleName} {$label}";
+
+        $successCount = 0;
+        $errorCount = 0;
+
+        // Envoi individuel via Gmail SMTP
         foreach ($emails as $email) {
             try {
+                Mail::html($htmlContent, function ($message) use (
+                    $email,
+                    $subject
+                ) {
+                    $message
+                        ->to($email)
+                        ->subject($subject);
+                });
 
-                $subject = "Démarrage formation : {$moduleName} {$label}";
+                $successCount++;
 
-                $mailer->sendEmail(
-                    [
-                        'email' => $email,
-                        'name' => 'Destinataire'
-                    ],
-                    $subject,
-                    $htmlContent
-                );
-            } catch (\Exception $e) {
-                logger()->error("Erreur envoi mail {$email} : " . $e->getMessage());
+            } catch (Throwable $e) {
+                $errorCount++;
+
+                Log::error('Erreur envoi mail démarrage formation', [
+                    'formation_id' => $formation->id,
+                    'destinataire' => $email,
+                    'erreur'       => $e->getMessage(),
+                ]);
             }
         }
 
-        $formation->update(['statut' => 'En cours']);
+        // Mise à jour du statut
+        $formation->update([
+            'statut' => 'En cours',
+        ]);
 
-        Alert::success('Succès', 'Mails envoyés avec succès aux bénéficiaires.');
+        // Résultat de l'envoi
+        if ($errorCount === 0) {
+            Alert::success(
+                'Succès',
+                "Formation mise en cours. {$successCount} courriel(s) envoyé(s) avec succès."
+            );
+        } else {
+            Alert::warning(
+                'Attention',
+                "{$successCount} courriel(s) envoyé(s), {$errorCount} échec(s). Consultez les journaux pour plus de détails."
+            );
+        }
+
         return redirect()->back();
     }
 }
