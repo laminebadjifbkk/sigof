@@ -281,6 +281,7 @@
                             </td> --}}
                             <td width="40%">
                                 @php
+                                    $jours = $mission->date_depart->diffInDays($mission->date_retour) + 1;
                                     $nuitees = max($jours - 1, 0);
                                 @endphp
                                 <b>Nombre de jours :</b> {{ $jours }} jour{{ $jours > 1 ? 's' : '' }}<br>
