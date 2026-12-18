@@ -37,6 +37,9 @@ class ScanPieceController extends Controller
             $donnees = null;
         }
 
-        return response()->json(['jeton' => $jeton, 'donnees' => $donnees]);
+        /* return response()->json(['jeton' => $jeton, 'donnees' => $donnees]); */
+        $photo = $scan->extrairePhoto($request->file('recto')->getRealPath(), $jeton);
+
+        return response()->json(['jeton' => $jeton, 'donnees' => $donnees, 'photo' => $photo]);
     }
 }

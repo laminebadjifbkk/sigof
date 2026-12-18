@@ -1018,6 +1018,13 @@ class IndividuelleController extends Controller
                 $file->update(['file' => $chemin, 'statut' => 'Nouveau']);
             }
         }
+        if ($request->boolean('utiliser_photo')) {
+    $photo = app(\App\Services\ScanPieceService::class)->finaliserPhoto($request->input('scan_token'));
+
+    if ($photo) {
+        $user->update(['image' => $photo]);
+    }
+}
     Alert::success('Succès !', 'Enregistrement effectué avec succès.');
 
     return redirect()->back();

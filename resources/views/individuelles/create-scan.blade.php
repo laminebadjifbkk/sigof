@@ -44,6 +44,16 @@
                 <button type="button" class="btn btn-sm btn-primary" id="btnLire">Lire la pièce</button>
                 <span id="etat" class="ms-2 small" role="status"></span>
 
+                {{-- camera photo --}}
+                <div id="bloc_photo" class="mt-3 d-none">
+                    <img id="apercu_photo" class="rounded border" style="width:110px" alt="Photo extraite de la carte">
+                    <div class="form-check mt-1">
+                        <input class="form-check-input" type="checkbox" name="utiliser_photo" value="1" id="utiliser_photo" checked>
+                        <label class="form-check-label small" for="utiliser_photo">Utiliser comme photo du bénéficiaire</label>
+                    </div>
+                </div>
+                {{-- fin camera photo --}}
+
                 <h5 class="mt-4 mb-3">2. Identité (à vérifier)</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -178,6 +188,10 @@
                     if (!reponse.ok) throw new Error(json.message);
 
                     $('scan_token').value = json.jeton;
+                    //camera photo
+                    $('apercu_photo').src = json.photo;
+                    $('bloc_photo').classList.remove('d-none');
+                    //fin camera photo
                     if (!json.donnees) {
                         return etat('Lecture impossible : saisissez les champs à la main.', 'text-warning');
                     }
@@ -214,4 +228,63 @@
             });
         })();
     </script>
+    <script>
+    (() => {
+        ['recto', 'verso'].forEach((face) => {
+            const champ = document.getElementById(face);
+            const bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'btn btn-sm btn-outline-primary mt-2';
+            bouton.textContent = 'Utiliser la webcam';
+
+            const video = document.createElement('video');
+            video.className = 'w-100 rounded border mt-2 d-none';
+            video.autoplay = true;
+            video.playsInline = true;
+            champ.after(bouton, video);
+
+            let flux = null;
+            const arreter = () => {
+                flux?.getTracks().forEach((piste) => piste.stop());
+                flux = null;
+                video.classList.add('d-none');
+                bouton.textContent = 'Utiliser la webcam';
+            };
+
+            bouton.addEventListener('click', async () => {
+                if (!flux) {
+                    if (!navigator.mediaDevices?.getUserMedia) {
+                        return alert('Webcam indisponible : la page doit être en HTTPS.');
+                    }
+                    try {
+                        flux = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
+                        });
+                    } catch (e) {
+                        return alert('Accès à la caméra refusé ou aucune caméra détectée.');
+                    }
+                    video.srcObject = flux;
+                    video.classList.remove('d-none');
+                    bouton.textContent = 'Prendre la photo';
+                    return;
+                }
+
+                if (!video.videoWidth) return;
+                const toile = document.createElement('canvas');
+                toile.width = video.videoWidth;
+                toile.height = video.videoHeight;
+                toile.getContext('2d').drawImage(video, 0, 0);
+                toile.toBlob((image) => {
+                    const transfert = new DataTransfer();
+                    transfert.items.add(new File([image], face + '.jpg', { type: 'image/jpeg' }));
+                    champ.files = transfert.files;
+                    champ.dispatchEvent(new Event('change'));
+                    arreter();
+                }, 'image/jpeg', 0.9);
+            });
+
+            champ.addEventListener('change', () => flux && arreter());
+        });
+    })();
+</script>
 @endsection

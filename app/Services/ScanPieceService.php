@@ -171,4 +171,42 @@ class ScanPieceService
 
         return $destination;
     }
+    /** Découpe la photo du visage sur le recto et la garde temporairement. */
+public function extrairePhoto(string $recto, string $jeton): string
+{
+    $carte = imagecreatefromstring(file_get_contents($recto));
+    $l = imagesx($carte);
+    $h = imagesy($carte);
+    $visage = imagecrop($carte, [
+        'x' => (int) ($l * 0.06), 'y' => (int) ($h * 0.36),
+        'width' => (int) ($l * 0.20), 'height' => (int) ($h * 0.45),
+    ]);
+
+    ob_start();
+    imagejpeg(imagescale($visage, 300), null, 90);
+    $jpeg = ob_get_clean();
+
+    Storage::disk('local')->put("scans/tmp/{$jeton}-photo.jpg", $jpeg);
+    session()->put("photos.{$jeton}", "scans/tmp/{$jeton}-photo.jpg");
+
+    return 'data:image/jpeg;base64,'.base64_encode($jpeg);
+}
+
+public function finaliserPhoto(?string $jeton): ?string
+{
+    if (! $jeton || ! Str::isUuid($jeton)) {
+        return null;
+    }
+
+    $source = session()->pull("photos.{$jeton}");
+    if (! $source || ! Storage::disk('local')->exists($source)) {
+        return null;
+    }
+
+    $destination = "avatars/CIN-{$jeton}.jpg";
+    Storage::disk('public')->put($destination, Storage::disk('local')->get($source));
+    Storage::disk('local')->delete($source);
+
+    return $destination;
+}
 }
