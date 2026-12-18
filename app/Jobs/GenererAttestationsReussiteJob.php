@@ -19,6 +19,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 class GenererAttestationsReussiteJob implements ShouldQueue
 {
@@ -27,13 +28,34 @@ class GenererAttestationsReussiteJob implements ShouldQueue
     public int $timeout = 600;
     public int $tries   = 1;
 
-    public function __construct(
+    /* public function __construct(
         public int $formationId,
         public int $userId,        // Auth n'est pas disponible dans un job
+    ) {} */
+
+    public function __construct(
+    public int $formationId,
+    public int $userId,
+    public string $runId,
     ) {}
+
+    private function estAnnule(): bool
+    {
+        return Cache::get("attestations_run_{$this->formationId}") !== $this->runId;
+    }
+
+    public function failed(\Throwable $e): void
+    {
+        Formation::where('id', $this->formationId)
+            ->where('pdf_attestations_path', 'en_cours')
+            ->update(['pdf_attestations_path' => null]);
+    }
 
     public function handle(): void
     {
+        if ($this->estAnnule()) {
+            return;
+        }
         ini_set('memory_limit', '512M');
 
         $formation = Formation::findOrFail($this->formationId);
@@ -63,10 +85,14 @@ class GenererAttestationsReussiteJob implements ShouldQueue
         mkdir($tmpDir, 0755, true);
         $pdfPaths = [];
 
-        NumeroAttestationService::reset();
+        /* NumeroAttestationService::reset(); */
 
         try {
             foreach ($items as $item) {
+
+             if ($this->estAnnule()) {
+                return;
+            }
 
                 // Vérification de la note ou mention — on saute les non-éligibles
                 $noteObtenue       = $item->note_obtenue;
@@ -96,7 +122,7 @@ class GenererAttestationsReussiteJob implements ShouldQueue
                         'individuelles_id' => $item->id,
                     ]);
                 } else {
-                    dd('aucun');
+                    throw new \RuntimeException("Type de formation inconnu : {$typeFormation}");
                 }
 
                 if (!$item->numero_attestation) {
@@ -178,6 +204,10 @@ class GenererAttestationsReussiteJob implements ShouldQueue
                 gc_collect_cycles();
             }
 
+            if ($this->estAnnule()) {
+                return;
+            }
+
             // Fusion FPDI
             $merger = new \setasign\Fpdi\Fpdi();
             $merger->SetAutoPageBreak(false);
@@ -204,7 +234,12 @@ class GenererAttestationsReussiteJob implements ShouldQueue
             unset($merger);
 
             // Marquer comme prêt en base
-            $formation->update(['pdf_attestations_path' => 'attestations/' . $finalName]);
+            //$formation->update(['pdf_attestations_path' => 'attestations/' . $finalName]);
+            Formation::where('id', $this->formationId)
+                ->where('pdf_attestations_path', 'en_cours')
+                ->update(['pdf_attestations_path' => 'attestations/' . $finalName]);
+
+            Cache::forget("attestations_run_{$this->formationId}");
         } finally {
             foreach ($pdfPaths as $path) {
                 if (file_exists($path)) unlink($path);

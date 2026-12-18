@@ -136,22 +136,8 @@
                                                 <i class="bi bi-check-circle"></i> ABE
                                             </button>
                                         </form>
-                                        {{-- <a href="{{ route('attestation.telecharger', [
-                                            'formation' => $formation->id,
-                                        ]) }}"
-                                            class="dropdown-item" target="_blank">
-                                            <i class="bi bi-file-earmark-arrow-down"></i>
-                                            Attestation de réussite
-                                        </a> --}}
 
                                         @can('attestation-reussite-view')
-                                            {{-- <a href="{{ route('attestation.telecharger', [
-                                                'formation' => $formation->id,
-                                            ]) }}"
-                                                class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1"
-                                                title="Télécharger la demande de paiement" target="_blank">
-                                                <i class="bi bi-receipt"></i> Attestations
-                                            </a> --}}
                                             @if (!$formation->pdf_attestations_path)
                                                 <a href="{{ route('formations.attestations.lancer', $formation->id) }}"
                                                     class="btn btn-outline-primary">
@@ -162,6 +148,14 @@
                                                     <span class="spinner-border spinner-border-sm"></span>
                                                     Génération {{ $formation?->type_certification }} en cours…
                                                 </button>
+                                                  <form action="{{ route('formations.attestations.annuler', $formation->id) }}"
+                                                        method="POST" class="d-inline"
+                                                        onsubmit="return confirm('Annuler la génération en cours ?');">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                            <i class="bi bi-x-circle me-1"></i> Annuler
+                                                        </button>
+                                                    </form>
                                                 <meta http-equiv="refresh" content="10">
                                             @else
                                                 <a href="{{ route('formations.attestations.telecharger', $formation->id) }}"
@@ -174,23 +168,8 @@
                                                     Regénérer {{ $formation?->type_certification }}
                                                 </a>
                                             @endif
-                                            {{-- <a href="{{ route('formations.attestations.reussite.toutes', $formation->id) }}"
-                                                class="btn btn-primary">
-                                                Attestations
-                                            </a> --}}
                                         @endcan
                                     @endif
-                                    {{-- @can('formation-show')
-                                        <td class="text-center">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <!-- Bouton Voir détails -->
-                                                <a href="{{ route('formations.show', $formation) }}"
-                                                    class="btn btn-primary btn-sm" title="Voir les détails" target="_blank">
-                                                    <i class="bi bi-eye"></i>
-                                                </a>
-                                            </div>
-                                        </td>
-                                    @endcan --}}
                                 </div>
                             </div>
 

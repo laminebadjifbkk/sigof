@@ -345,6 +345,14 @@
                                                                     Génération en cours...
                                                                 </button>
 
+                                                            <form action="{{ route('formations.attestations.annuler', $formation->id) }}"
+                                                                    method="POST" class="d-inline"
+                                                                    onsubmit="return confirm('Annuler la génération en cours ?');">
+                                                                    @csrf
+                                                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                                                        <i class="bi bi-x-circle me-1"></i> Annuler
+                                                                    </button>
+                                                                </form>
                                                                 <meta http-equiv="refresh" content="10">
                                                             @else
                                                                 <a href="{{ route('formations.attestations.telecharger', $formation->id) }}"

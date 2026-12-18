@@ -1036,6 +1036,10 @@ Route::get('/prisenchargestatutregion/{statut}/{region}/{annee_scolaire}', [Form
         )
             ->name('formations.attestations.telecharger');
 
+        Route::post(
+            'formations/{formationId}/attestations/annuler',
+            [AttestationController::class, 'annulerGenerationAttestations']
+        )->name('formations.attestations.annuler');
 
         Route::get('/lettre-mission/{lettrevaluation}/telecharger', [LettrevaluationController::class, 'telechargerlettreMission'])
             ->name('lettreMission.telecharger');
