@@ -7,8 +7,7 @@
                 <div class="col-12">
 
                     @if ($message = Session::get('status'))
-                        <div class="alert alert-success bg-success text-light border-0 alert-dismissible fade show"
-                            role="alert">
+                        <div class="alert alert-success bg-success text-light border-0 alert-dismissible fade show" role="alert">
                             <strong>{{ $message }}</strong>
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
@@ -23,8 +22,8 @@
 
                     @if ($errors->any())
                         @foreach ($errors->all() as $error)
-                            <div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show"
-                                role="alert"><strong>{{ $error }}</strong></div>
+                            <div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                                <strong>{{ $error }}</strong></div>
                         @endforeach
                     @endif
 
@@ -76,13 +75,13 @@
                     </div>
 
                     {{-- @can('exporter-view')
-                        <div class="col-2 pb-3">
-                            <a href="{{ route('individuelles.exportExcel', ['statut' => $statut ?? 'all']) }}"
-                                class="btn btn-outline-success btn-sm d-flex align-items-center gap-2" title="Exporter Excel">
-                                <i class="bi bi-file-earmark-excel"></i>
-                                Exporter Excel
-                            </a>
-                        </div>
+                    <div class="col-2 pb-3">
+                        <a href="{{ route('individuelles.exportExcel', ['statut' => $statut ?? 'all']) }}"
+                            class="btn btn-outline-success btn-sm d-flex align-items-center gap-2" title="Exporter Excel">
+                            <i class="bi bi-file-earmark-excel"></i>
+                            Exporter Excel
+                        </a>
+                    </div>
                     @endcan --}}
 
                     <div class="card">
@@ -90,66 +89,69 @@
                             {{-- <div class="pt-1">
                                 <div class="d-flex justify-content-between align-items-center">
                                     @can('individuelle-create')
-                                        <h5 class="card-title">Demandes individuelles</h5>
-                                        <h5 class="card-title">Demandes individuelles totales :</h5> <span
-                                            class="badge bg-primary">{{ $individuelles->count() }}</span>
-                                        @can('individuelle-create')
-                                            <span class="d-flex align-items-baseline">
-                                                <a href="#" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal"
-                                                    data-bs-target="#AddIndividuelModal" title="Ajouter">Ajouter</a>
-                                                <div class="filter">
-                                                    <a class="icon" href="#" data-bs-toggle="dropdown"><i
-                                                            class="bi bi-three-dots"></i></a>
-                                                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-                                                        <li>
-                                                            <button type="button" class="dropdown-item btn btn-sm"
-                                                                data-bs-toggle="modal" data-bs-target="#generate_rapport">Rechercher
-                                                                plus</button>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </span>
-                                        @endcan
+                                    <h5 class="card-title">Demandes individuelles</h5>
+                                    <h5 class="card-title">Demandes individuelles totales :</h5> <span
+                                        class="badge bg-primary">{{ $individuelles->count() }}</span>
+                                    @can('individuelle-create')
+                                    <span class="d-flex align-items-baseline">
+                                        <a href="#" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal"
+                                            data-bs-target="#AddIndividuelModal" title="Ajouter">Ajouter</a>
+                                        <div class="filter">
+                                            <a class="icon" href="#" data-bs-toggle="dropdown"><i
+                                                    class="bi bi-three-dots"></i></a>
+                                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                                                <li>
+                                                    <button type="button" class="dropdown-item btn btn-sm"
+                                                        data-bs-toggle="modal" data-bs-target="#generate_rapport">Rechercher
+                                                        plus</button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </span>
+                                    @endcan
                                     @endcan
                                 </div>
                             </div> --}}
-                            <div class="pt-1">
-                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                            <div class="card border-0 shadow-sm mb-4">
+                                <div class="card-body py-3">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
 
-                                    {{-- Titre à gauche --}}
-                                    <div class="d-flex align-items-center gap-2">
-                                        <h6 class="mb-0 text-muted fw-semibold text-uppercase">
-                                            Liste des demandes individuelles
-                                        </h6>
-                                    </div>
-
-                                    <div class="d-flex align-items-center gap-2 text-info fw-semibold">
-                                        <i class="bi bi-list-ul me-1"></i>
-                                        <span>
-                                            Affichage :
-                                            <span class="text-dark">{{ $affichees }}</span>
-                                            sur
-                                            <span class="text-dark">{{ $total }}</span> demandes
-                                        </span>
-                                    </div>
-
-                                    {{-- Boutons à droite --}}
-                                    @can('individuelle-create')
-                                        <div class="d-flex align-items-center gap-2">
-                                            {{-- <a href="#" class="btn btn-sm btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#AddIndividuelModal">
-                                                Ajouter
-                                            </a> --}}
-                                            <a href="{{ route('individuelles.create') }}" class="btn btn-sm btn-primary">
-                                                Ajouter
-                                            </a>
-                                            <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal"
-                                                data-bs-target="#generate_rapport">
-                                                Recherche avancée
-                                            </button>
+                                        {{-- Titre et compteur --}}
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span
+                                                class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary"
+                                                style="width:44px;height:44px">
+                                                <i class="bi bi-people-fill fs-5"></i>
+                                            </span>
+                                            <div>
+                                                <h5 class="mb-1 fw-semibold">Demandes individuelles</h5>
+                                                <div class="small text-muted">
+                                                    <span class="badge rounded-pill bg-primary">{{ $affichees }}</span>
+                                                    affichée(s) sur <strong class="text-dark">{{ $total }}</strong>
+                                                </div>
+                                            </div>
                                         </div>
-                                    @endcan
 
+                                        {{-- Actions --}}
+                                        @can('individuelle-create')
+                                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                                <button type="button" class="btn btn-sm btn-outline-secondary"
+                                                    data-bs-toggle="modal" data-bs-target="#generate_rapport">
+                                                    <i class="bi bi-search me-1"></i> Recherche avancée
+                                                </button>
+
+                                                <a href="{{ route('individuelles.create') }}"
+                                                    class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil-square me-1"></i> Saisie manuelle
+                                                </a>
+
+                                                <a href="{{ route('individuelles.scan') }}" class="btn btn-sm btn-primary">
+                                                    <i class="bi bi-upc-scan me-1"></i> Ajouter avec scan CNI
+                                                </a>
+                                            </div>
+                                        @endcan
+
+                                    </div>
                                 </div>
                             </div>
                             @if ($individuelles->isNotEmpty())
@@ -187,8 +189,7 @@
                                                         @endif
                                                     </td>
                                                     <td>
-                                                        <span
-                                                            class="{{ $individuelle?->statut }}">{{ $individuelle?->statut }}</span>
+                                                        <span class="{{ $individuelle?->statut }}">{{ $individuelle?->statut }}</span>
                                                     </td>
                                                     <td>
                                                         <span class="d-flex align-items-baseline">
@@ -211,8 +212,7 @@
                                                                                 method="post">
                                                                                 @csrf
                                                                                 @method('DELETE')
-                                                                                <button type="submit"
-                                                                                    class="dropdown-item show_confirm"
+                                                                                <button type="submit" class="dropdown-item show_confirm"
                                                                                     title="Supprimer"><i
                                                                                         class="bi bi-trash"></i>Supprimer</button>
                                                                             </form>
@@ -356,8 +356,7 @@
                                             <div class="col-12 col-md-12 col-lg-4 col-sm-12 col-xs-12 col-xxl-4">
                                                 <label for="date_naissance" class="form-label">Date naissance<span
                                                         class="text-danger mx-1">*</span></label>
-                                                <input type="text" name="date_naissance"
-                                                    value="{{ old('date_naissance') }}"
+                                                <input type="text" name="date_naissance" value="{{ old('date_naissance') }}"
                                                     class="form-control form-control-sm @error('date_naissance') is-invalid @enderror"
                                                     id="datepicker" placeholder="JJ/MM/AAAA" autocomplete="bday">
                                                 @error('date_naissance')
@@ -507,8 +506,7 @@
                                             <div class="col-12 col-md-12 col-lg-4 col-sm-12 col-xs-12 col-xxl-4">
                                                 <label for="date_depot" class="form-label">Date depot<span
                                                         class="text-danger mx-1">*</span></label>
-                                                <input type="datetime-local" name="date_depot"
-                                                    value="{{ old('date_depot') }}"
+                                                <input type="datetime-local" name="date_depot" value="{{ old('date_depot') }}"
                                                     class="datepicker form-control form-control-sm @error('date_depot') is-invalid @enderror"
                                                     id="date_depot" placeholder="yyyy-mm-dd HH:MM">
                                                 @error('date_depot')
@@ -820,8 +818,8 @@
                     </div>
                 </div>
             </div>
-            <div class="modal fade" id="generate_rapport" tabindex="-1" role="dialog"
-                aria-labelledby="generate_rapportLabel" aria-hidden="true">
+            <div class="modal fade" id="generate_rapport" tabindex="-1" role="dialog" aria-labelledby="generate_rapportLabel"
+                aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -993,14 +991,14 @@
                 }
             }
         });
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             const loadMoreBtn = document.getElementById('loadMoreBtn');
             const missionsContainer = document.getElementById('missions-container');
 
             if (!loadMoreBtn) return;
 
-            loadMoreBtn.addEventListener('click', function(e) {
+            loadMoreBtn.addEventListener('click', function (e) {
                 e.preventDefault();
 
                 fetch(this.href)
