@@ -865,6 +865,9 @@ class IndividuelleController extends Controller
 
     public function addIndividuelle(Request $request)
     {
+        $projetid = Projet::where('sigle', $request->projet)->value('id')   // AJOUT
+            ?? abort(422, 'Projet introuvable');
+
         $cin = preg_replace('/\s+/', '', $request->cin);
         $request->merge(['cin' => $cin]);
 
@@ -924,7 +927,7 @@ class IndividuelleController extends Controller
         $firstname = format_proper_name($data['firstname']);
         $lastname  = remove_accents_uppercase($data['lastname']);
 
-        DB::transaction(function () use ($data, $cin, $firstname, $lastname, $numero, $date_depot, $departement, $module) {
+        DB::transaction(function () use ($data, $cin, $firstname, $lastname, $numero, $date_depot, $departement, $module, $projetid) {
 
             /* // 1) Création avec un email temporaire unique (l'id n'existe pas encore)
             $user = User::create([
@@ -993,6 +996,7 @@ class IndividuelleController extends Controller
                 'departements_id' => $departement->id,
                 'regions_id'      => $departement->region->id,
                 'modules_id'      => $module->id,
+                'projets_id'      => $projetid,
                 'statut'          => 'Nouvelle',
                 'users_id'        => $user->id,
             ]);
@@ -1153,7 +1157,6 @@ class IndividuelleController extends Controller
             'lieu_naissance' => ['nullable', 'string'],
             'image'          => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:1024'],
             'telephone'      => ['required', 'string', 'size:9'],
-            'adresse'        => ['required', 'string', 'max:255'],
             'roles.*'        => ['nullable', 'string', 'max:255'],
             'email'          => [
                 'nullable',

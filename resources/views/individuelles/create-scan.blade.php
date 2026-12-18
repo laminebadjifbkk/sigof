@@ -83,11 +83,29 @@
 
                 <h5 class="mt-4 mb-3">3. Formation et coordonnées</h5>
                 <div class="row g-3">
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <label class="form-label">Formation sollicitée <span class="required">*</span></label>
                         <input type="text" name="module" id="module_name" value="{{ old('module') }}"
                             class="form-control form-control-sm" required>
                         <div id="countryList"></div>
+                    </div>
+                    <div class="col-6">
+                        <label for="projet" class="form-label">Partenaire / Projet / Programme</label>
+                        <select name="projet" class="form-select  @error('projet') is-invalid @enderror"
+                            aria-label="Select" id="select-field-projet" data-placeholder="Choisir">
+                            <option>{{ old('projet') }}</option>
+                            <option value="null">Aucun</option>
+                                @foreach ($projets as $projet)
+                                    <option value="{{ $projet?->sigle }}">
+                                        {{ $projet?->sigle }}
+                                    </option>
+                                @endforeach
+                        </select>
+                         @error('projet')
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
+                        @enderror
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">Lieu de formation (Département) <span class="required">*</span></label>
