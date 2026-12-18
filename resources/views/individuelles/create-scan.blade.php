@@ -35,7 +35,7 @@
                             <label class="form-label" for="{{ $face }}">{{ $libelle }}</label>
                             {{-- Pas d'attribut name : les images ne partent pas avec le formulaire final --}}
                             <input type="file" id="{{ $face }}" class="form-control form-control-sm"
-                                accept="image/jpeg,image/png" capture="environment">
+                                accept="image/jpeg,image/png">
                             <img id="apercu_{{ $face }}" class="img-fluid rounded border mt-2 d-none"
                                 alt="Aperçu {{ $libelle }}">
                         </div>
@@ -230,18 +230,37 @@
     </script>
     <script>
     (() => {
+        const tactile = window.matchMedia('(pointer: coarse)').matches;
+
         ['recto', 'verso'].forEach((face) => {
             const champ = document.getElementById(face);
+            // Sans "capture", le champ propose la galerie et les fichiers
+            champ.removeAttribute('capture');
+
             const bouton = document.createElement('button');
             bouton.type = 'button';
             bouton.className = 'btn btn-sm btn-outline-primary mt-2';
-            bouton.textContent = 'Utiliser la webcam';
+            bouton.textContent = tactile ? 'Appareil photo' : 'Utiliser la webcam';
+            champ.after(bouton);
 
+            // Téléphone et tablette : ouvrir l'appareil photo
+            if (tactile) {
+                bouton.addEventListener('click', () => {
+                    champ.setAttribute('capture', 'environment');
+                    champ.click();
+                });
+                champ.addEventListener('click', (e) => {
+                    if (e.isTrusted) champ.removeAttribute('capture');
+                });
+                return;
+            }
+
+            // Ordinateur : webcam
             const video = document.createElement('video');
             video.className = 'w-100 rounded border mt-2 d-none';
             video.autoplay = true;
             video.playsInline = true;
-            champ.after(bouton, video);
+            bouton.after(video);
 
             let flux = null;
             const arreter = () => {
@@ -258,7 +277,7 @@
                     }
                     try {
                         flux = await navigator.mediaDevices.getUserMedia({
-                            video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
+                            video: { width: { ideal: 1920 }, height: { ideal: 1080 } },
                         });
                     } catch (e) {
                         return alert('Accès à la caméra refusé ou aucune caméra détectée.');
