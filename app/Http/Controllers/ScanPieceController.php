@@ -12,8 +12,9 @@ class ScanPieceController extends Controller
     {
         // Reprendre ici la même requête que pour le formulaire actuel
         $departements = \App\Models\Departement::orderBy('nom')->get();
+        $projets      = \App\Models\Projet::latest()->get();
 
-        return view('individuelles.create-scan', compact('departements'));
+        return view('individuelles.create-scan', compact('departements', 'projets'));
     }
 
     public function lire(Request $request, ScanPieceService $scan)
