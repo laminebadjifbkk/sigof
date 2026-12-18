@@ -106,7 +106,7 @@ class FormationStartController extends Controller
             'SerigneMansourSy.FALL@onfp.sn',
             'MaimounaGadio.AW@onfp.sn',
             'ramet.ndiaye@onfp.sn',
-            'ajaafatusaar@gmail.com',
+            'ajaafaatusaar@gmail.com',
             'sambeboubacar@gmail.com',
             'seckseynabou27@gmail.com',
             'seynabou.seck@onfp.sn',
