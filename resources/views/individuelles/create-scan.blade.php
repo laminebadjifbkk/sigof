@@ -89,7 +89,7 @@
                             class="form-control form-control-sm" required>
                         <div id="countryList"></div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-md-6">
                         <label for="projet" class="form-label">Partenaire / Projet / Programme</label>
                         <select name="projet" class="form-select  @error('projet') is-invalid @enderror"
                             aria-label="Select" id="select-field-projet" data-placeholder="Choisir">

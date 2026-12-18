@@ -50,12 +50,14 @@ class IndividuelleController extends Controller
         // Optimisation des requêtes pour les départements et modules
         $departements = Departement::select('id', 'nom')->orderBy('nom', 'ASC')->get();
         $modules      = Module::select('id', 'name')->orderBy('created_at', 'DESC')->get();
+        $projets      = Projet::latest()->get();
 
         return view(
             "individuelles.create",
             compact(
                 'departements',
                 'modules',
+                'projets',
             )
         );
     }
@@ -1482,6 +1484,7 @@ class IndividuelleController extends Controller
         // Récupérer les départements et modules une seule fois
         $departements = Departement::select('id', 'nom')->orderBy('nom', 'ASC')->get();
         $modules      = Module::orderBy('created_at', 'desc')->get();
+
 
         // Récupérer l'utilisateur actuel
         $user = Auth::user();

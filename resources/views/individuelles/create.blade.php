@@ -316,6 +316,25 @@
                             @enderror
                         </div>
 
+                        <div class="col-md-12">
+                        <label for="projet" class="form-label">Partenaire / Projet / Programme</label>
+                        <select name="projet" class="form-select  @error('projet') is-invalid @enderror"
+                            aria-label="Select" id="select-field-projet" data-placeholder="Choisir">
+                            <option>{{ old('projet') }}</option>
+                            <option value="null">Aucun</option>
+                                @foreach ($projets as $projet)
+                                    <option value="{{ $projet?->sigle }}">
+                                        {{ $projet?->sigle }}
+                                    </option>
+                                @endforeach
+                        </select>
+                         @error('projet')
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
+                        @enderror
+                    </div>
+
                         {{-- <div class="col-md-4">
                             <label class="form-label">
                                 Situation familiale <span class="required">*</span>
