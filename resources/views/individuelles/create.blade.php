@@ -84,8 +84,7 @@
 
                             <input type="datetime-local" name="date_depot" id="date_depot"
                                 class="form-control form-control-sm @error('date_depot') is-invalid @enderror"
-                                value="{{ old('date_depot', now()->format('Y-m-d\TH:i')) }}"
-                                placeholder="yyyy-mm-dd HH:MM">
+                                value="{{ old('date_depot', now()->format('Y-m-d\TH:i')) }}" placeholder="yyyy-mm-dd HH:MM">
 
                             @error('date_depot')
                                 <span class="invalid-feedback" role="alert">
@@ -200,8 +199,8 @@
                             </label>
                             <input name="cin" type="text"
                                 class="form-control form-control-sm @error('cin') is-invalid @enderror" id="num_cin"
-                                value="{{ old('cin') }}" autocomplete="off" placeholder="Ex: 1099200500012"
-                                minlength="9" maxlength="14" required>
+                                value="{{ old('cin') }}" autocomplete="off" placeholder="Ex: 1099200500012" minlength="9"
+                                maxlength="14" required>
                             @error('cin')
                                 <span class="invalid-feedback" role="alert">
                                     <div>{{ $message }}</div>
@@ -216,18 +215,27 @@
                     <h5 class="mb-3">Coordonnées & Situation</h5>
 
                     <div class="row g-3">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label">
                                 Téléphone personnel<span class="required">*</span>
                             </label>
                             <input name="telephone" type="text" maxlength="9"
-                                class="form-control form-control-sm @error('telephone') is-invalid @enderror"
-                                id="telephone" value="{{ old('telephone') }}" autocomplete="tel"
-                                placeholder="Téléphone">
+                                class="form-control form-control-sm @error('telephone') is-invalid @enderror" id="telephone"
+                                value="{{ old('telephone') }}" autocomplete="tel" placeholder="Téléphone">
                             @error('telephone')
                                 <span class="invalid-feedback" role="alert">
                                     <div>{{ $message }}</div>
                                 </span>
+                            @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">Adresse e-mail <small
+                                    class="text-muted">(facultatif)</small></label>
+                            <input type="email" name="email" id="email" value="{{ old('email') }}" maxlength="255"
+                                class="form-control form-control-sm @error('email') is-invalid @enderror"
+                                placeholder="exemple@exemple.com">
+                            @error('email')
+                                <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
                         {{-- <div class="col-md-4">
@@ -239,9 +247,9 @@
                                 id="telephone_s" value="{{ old('telephone_secondaire') }}" autocomplete="tel"
                                 placeholder="Téléphone">
                             @error('telephone_secondaire')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div>
 
@@ -251,19 +259,19 @@
                                 class="form-control form-control-sm @error('email') is-invalid @enderror" id="email"
                                 placeholder="email">
                             @error('email')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label">
                                 Adresse <span class="required">*</span>
                             </label>
                             <input type="text" name="adresse" value="{{ old('adresse') }}"
-                                class="form-control form-control-sm @error('adresse') is-invalid @enderror"
-                                id="adresse" placeholder="adresse">
+                                class="form-control form-control-sm @error('adresse') is-invalid @enderror" id="adresse"
+                                placeholder="adresse">
                             @error('adresse')
                                 <span class="invalid-feedback" role="alert">
                                     <div>{{ $message }}</div>
@@ -271,7 +279,7 @@
                             @enderror
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="form-label">
                                 Niveau d’étude <span class="required">*</span>
                             </label>
@@ -334,9 +342,9 @@
                                 </option>
                             </select>
                             @error('situation_familiale')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -372,9 +380,9 @@
                                 </option>
                             </select>
                             @error('situation_professionnelle')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
                     </div>
@@ -416,9 +424,9 @@
                                 </option>
                             </select>
                             @error('niveau_etude')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
                         {{-- <div class="col-md-4">
@@ -461,9 +469,9 @@
                                 </option>
                             </select>
                             @error('diplome_academique')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -472,14 +480,13 @@
                                 Etablissement académique
                             </label>
 
-                            <input type="text" name="etablissement_academique"
-                                value="{{ old('etablissement_academique') }}"
+                            <input type="text" name="etablissement_academique" value="{{ old('etablissement_academique') }}"
                                 class="form-control form-control-sm @error('etablissement_academique') is-invalid @enderror"
                                 id="etablissement_academique" placeholder="Etablissement obtention">
                             @error('etablissement_academique')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -487,14 +494,13 @@
                             <label class="form-label">
                                 Si autre ? précisez
                             </label>
-                            <input type="text" name="autre_diplome_academique"
-                                value="{{ old('autre_diplome_academique') }}"
+                            <input type="text" name="autre_diplome_academique" value="{{ old('autre_diplome_academique') }}"
                                 class="form-control form-control-sm @error('autre_diplome_academique') is-invalid @enderror"
                                 id="autre_diplome_academique" placeholder="autre diplôme académique">
                             @error('autre_diplome_academique')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -506,9 +512,9 @@
                                 class="form-control form-control-sm @error('option_diplome_academique') is-invalid @enderror"
                                 id="option_diplome_academique" placeholder="Ex: Mathématiques">
                             @error('option_diplome_academique')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -551,9 +557,9 @@
                                 </option>
                             </select>
                             @error('diplome_professionnel')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -563,12 +569,11 @@
                             <input type="text" name="autre_diplome_professionnel"
                                 value="{{ old('autre_diplome_professionnel') }}"
                                 class="form-control form-control-sm @error('autre_diplome_professionnel') is-invalid @enderror"
-                                id="autre_diplome_professionnel"
-                                placeholder="autre diplôme professionnel ou attestations">
+                                id="autre_diplome_professionnel" placeholder="autre diplôme professionnel ou attestations">
                             @error('autre_diplome_professionnel')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -580,9 +585,9 @@
                                 class="form-control form-control-sm @error('etablissement_professionnel') is-invalid @enderror"
                                 id="etablissement_professionnel" placeholder="Etablissement obtention">
                             @error('etablissement_professionnel')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -593,12 +598,12 @@
                                 class="form-control form-control-sm @error('specialite_diplome_professionnel') is-invalid @enderror"
                                 id="specialite_diplome_professionnel" placeholder="Ex: électricité">
                             @error('specialite_diplome_professionnel')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
-                  {{--   </div>
+                        {{-- </div>
                 </div> --}}
 
                 {{-- ================= STEP 5 – PROJET ================= --}}
@@ -634,9 +639,9 @@
                                 </option>
                             </select>
                             @error('projet_poste_formation')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div>
 
@@ -647,9 +652,9 @@
                                 class="form-control form-control-sm @error('qualification') is-invalid @enderror"
                                 placeholder="Qualification et autres diplômes">{{ old('qualification') }}</textarea>
                             @error('qualification')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -659,9 +664,9 @@
                                 class="form-control form-control-sm @error('experience') is-invalid @enderror"
                                 placeholder="Expériences ou stages">{{ old('experience') }}</textarea>
                             @error('experience')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
 
@@ -675,12 +680,13 @@
                                 class="form-control form-control-sm @error('projetprofessionnel') is-invalid @enderror"
                                 placeholder="Si vous disposez déjà d'un projet professionnel, merci d'écrire son résumé en quelques lignes">{{ old('projetprofessionnel') }}</textarea>
                             @error('projetprofessionnel')
-                                <span class="invalid-feedback" role="alert">
-                                    <div>{{ $message }}</div>
-                                </span>
+                            <span class="invalid-feedback" role="alert">
+                                <div>{{ $message }}</div>
+                            </span>
                             @enderror
                         </div> --}}
-                  {{--   </div>
+                        {{--
+                    </div>
                 </div> --}}
 
                 {{-- ================= STEP 6 – RÉCAPITULATIF ================= --}}
@@ -711,7 +717,7 @@
     </style>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             /* ===============================
              * WIZARD STEPS
@@ -751,8 +757,8 @@
                 data.forEach((value, key) => {
                     if (value && key !== '_token') {
                         html += `<li class="list-group-item">
-                            <strong>${key}</strong> : ${value}
-                         </li>`;
+                                <strong>${key}</strong> : ${value}
+                             </li>`;
                     }
                 });
                 html += '</ul>';
@@ -785,7 +791,7 @@
 
             if (!typePiece || !numeroInput) return;
 
-            typePiece.addEventListener('change', function() {
+            typePiece.addEventListener('change', function () {
 
                 if (!this.value) {
                     numeroWrapper.classList.add('d-none');
@@ -835,7 +841,7 @@
             /* ===============================
              * SECURITE LONGUEUR EN SAISIE
              * =============================== */
-            numeroInput.addEventListener('input', function() {
+            numeroInput.addEventListener('input', function () {
                 const max = this.getAttribute('maxlength');
                 if (max && this.value.length > max) {
                     this.value = this.value.slice(0, max);
@@ -844,7 +850,7 @@
 
         });
 
-        $(document).on('click', '.submitBtn', function(event) {
+        $(document).on('click', '.submitBtn', function (event) {
             event.preventDefault();
 
             const $btn = $(this);
