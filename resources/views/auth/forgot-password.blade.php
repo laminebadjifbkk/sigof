@@ -29,7 +29,7 @@
         'callback_then' => 'callbackThen',
         'callback_catch' => 'callbackCatch',
     ]) !!}
-    <title>Mot de passe oublié — ONFP</title>
+    <title>Mot de passe oublié</title>
     <meta content="" name="description">
     <meta content="" name="keywords">
 
