@@ -312,7 +312,7 @@ class User extends Authenticatable
     }
  */
 
-    /* public function sendPasswordResetNotification($token): void
+    public function sendPasswordResetNotification($token): void
     {
         try {
             $this->notify(new ResetPasswordNotification($token));
@@ -324,9 +324,9 @@ class User extends Authenticatable
             session()->flash('error', 'Impossible d’envoyer l’email pour le moment.');
             return;
         }
-    } */
+    }
 
-    public function sendPasswordResetNotification($token): void
+    /* public function sendPasswordResetNotification($token): void
     {
         $emailService = new EmailService(new BrevoMailer());
 
@@ -356,7 +356,7 @@ class User extends Authenticatable
             \Log::error("Échec envoi email reset password pour {$this->email}");
             session()->flash('error', 'Impossible d’envoyer l’email pour le moment.');
         }
-    }
+    } */
 
     public function arrives()
     {

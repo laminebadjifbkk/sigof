@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <p>Salut {{ $name }},</p>
+    <p>Salut,</p>
 
     <p>Vous recevez cet e-mail car nous avons reçu une demande de réinitialisation de mot de passe pour votre compte.
     </p>

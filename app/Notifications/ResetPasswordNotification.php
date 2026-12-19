@@ -23,7 +23,7 @@ class ResetPasswordNotification extends Notification
     {
         return (new MailMessage)
             ->subject(Lang::get('Notification de réinitialisation du mot de passe'))
-            ->greeting(Lang::get('Salut') . ' '  . $notifiable->username . ',')
+            ->greeting(Lang::get('Salut, '))
             ->line(Lang::get('Vous recevez cet e-mail car nous avons reçu une demande de réinitialisation de mot de passe pour votre compte.'))
             ->action(Lang::get('Réinitialiser le mot de passe'), $this->resetUrl($notifiable))
             ->line(Lang::get('Ce lien de réinitialisation de mot de passe expirera dans :count minutes.', ['count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire')]))
