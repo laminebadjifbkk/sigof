@@ -886,6 +886,7 @@ class IndividuelleController extends Controller
             'adresse'        => ['required', 'string', 'max:250'],
             'departement'    => ['required', 'string', 'max:250'],
             'module'         => ['required', 'string', 'max:250'],
+            'projet'         => ['required', 'string'],
             'email' => ['nullable', 'string', 'email', 'max:255', Rule::unique('users', 'email')],
         ]);
 
