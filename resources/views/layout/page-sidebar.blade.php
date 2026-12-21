@@ -1272,6 +1272,12 @@
                     <span>Nos publications</span>
                 </a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="{{ route('tutoriels.index') }}">
+                    <i class="bi bi-book"></i>
+                    <span>Nos tutoriels</span>
+                </a>
+            </li>
         @endcan
 
 

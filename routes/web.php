@@ -142,6 +142,8 @@ use App\Http\Controllers\VerificationPriseEnChargeController;
 
 use App\Http\Controllers\ScanPieceController;
 
+use App\Http\Controllers\TutorielController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -1910,6 +1912,15 @@ Route::get('/prisenchargestatutregion/{statut}/{region}/{annee_scolaire}', [Form
 /* Route::get('/book/view/{filename}', [BookController::class, 'show'])->name('book.view'); */
 Route::get('/manuel/view/{filename}', [BookController::class, 'show'])->name('manuel.view');
 Route::get('/manuels/default', [BookController::class, 'showDefault'])->name('manuels.showDefault');
+
+Route::get('/tutoriels/default', [TutorielController::class, 'showDefault'])->name('tutoriels.showDefault');
+Route::get('/tutoriel/{tutoriel}', [TutorielController::class, 'show'])->name('tutoriel.view');
+
+Route::middleware('auth')->group(function () {
+    Route::resource('tutoriels', TutorielController::class)->except('show')->names([
+        'index' => 'tutoriels.index',
+    ]);
+});
 
 Route::post('/prise-en-charge/verifier', [VerificationPriseEnChargeController::class, 'verifier'])
     ->middleware('throttle:10,1')
