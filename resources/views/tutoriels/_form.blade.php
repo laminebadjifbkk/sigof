@@ -15,12 +15,12 @@
     </div>
 
     @php
-    $categories = $categories ?? collect();
-    $valeurCat = old('categorie', $tutoriel->categorie ?? '');
+        $categories = $categories ?? collect();
+        $valeurCat = old('categorie', $tutoriel->categorie ?? '');
     @endphp
     <div class="col-md-4">
-        <label for="categorie" class="form-label">Catégorie</label>
-        <input type="text" id="categorie" name="categorie" maxlength="80" autocomplete="off"
+        <label for="tuto-categorie" class="form-label">Catégorie</label>
+        <input type="text" id="tuto-categorie" name="categorie" maxlength="80" autocomplete="off"
             class="form-control @error('categorie') is-invalid @enderror"
             value="{{ $valeurCat }}" placeholder="Tapez ou choisissez une catégorie">
         @error('categorie')
@@ -103,6 +103,7 @@
 
 @push('scripts')
     <script>
+        // Aperçu de la vidéo YouTube
         (function() {
             const input = document.getElementById('lien');
             const bloc = document.getElementById('apercu-bloc');
@@ -128,8 +129,10 @@
             input.addEventListener('input', maj);
             maj();
         })();
+
+        // Catégorie : saisie libre + suggestions des catégories existantes
         (function() {
-            const champ = document.getElementById('categorie');
+            const champ = document.getElementById('tuto-categorie');
             const info = document.getElementById('categorie-info');
             const chips = document.querySelectorAll('.categorie-chip');
             const norm = s => s.trim().toLowerCase();
