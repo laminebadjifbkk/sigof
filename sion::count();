@@ -1,0 +1,352 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8709
+    [34mall[39m: [
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8665
+        [34mid[39m: [35m2[39m,
+        [34mname[39m: [32m"[39m[32madministrateur[39m[32m"[39m,
+        [34mpermissions[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8621
+          [34mall[39m: [
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8224
+              [34mid[39m: [35m1[39m,
+              [34mname[39m: [32m"[39m[32marticles.view[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8650
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m1[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8220
+              [34mid[39m: [35m2[39m,
+              [34mname[39m: [32m"[39m[32marticles.create[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8645
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m2[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8229
+              [34mid[39m: [35m4[39m,
+              [34mname[39m: [32m"[39m[32marticles.update-any[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8639
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m4[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8232
+              [34mid[39m: [35m5[39m,
+              [34mname[39m: [32m"[39m[32marticles.submit-review[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8636
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m5[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8236
+              [34mid[39m: [35m6[39m,
+              [34mname[39m: [32m"[39m[32marticles.publish[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8632
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m6[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8239
+              [34mid[39m: [35m7[39m,
+              [34mname[39m: [32m"[39m[32marticles.delete[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8629
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m7[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8241
+              [34mid[39m: [35m8[39m,
+              [34mname[39m: [32m"[39m[32musers.manage[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8627
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m8[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8244
+              [34mid[39m: [35m10[39m,
+              [34mname[39m: [32m"[39m[32msettings.manage[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8624
+                [34mrole_id[39m: [35m2[39m,
+                [34mpermission_id[39m: [35m10[39m,
+              },
+            },
+          ],
+        },
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8662
+        [34mid[39m: [35m5[39m,
+        [34mname[39m: [32m"[39m[32mlecteur[39m[32m"[39m,
+        [34mpermissions[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8664
+          [34mall[39m: [
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8221
+              [34mid[39m: [35m1[39m,
+              [34mname[39m: [32m"[39m[32marticles.view[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8648
+                [34mrole_id[39m: [35m5[39m,
+                [34mpermission_id[39m: [35m1[39m,
+              },
+            },
+          ],
+        },
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8661
+        [34mid[39m: [35m4[39m,
+        [34mname[39m: [32m"[39m[32mredacteur[39m[32m"[39m,
+        [34mpermissions[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8705
+          [34mall[39m: [
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8223
+              [34mid[39m: [35m1[39m,
+              [34mname[39m: [32m"[39m[32marticles.view[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8647
+                [34mrole_id[39m: [35m4[39m,
+                [34mpermission_id[39m: [35m1[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8219
+              [34mid[39m: [35m2[39m,
+              [34mname[39m: [32m"[39m[32marticles.create[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8643
+                [34mrole_id[39m: [35m4[39m,
+                [34mpermission_id[39m: [35m2[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8227
+              [34mid[39m: [35m3[39m,
+              [34mname[39m: [32m"[39m[32marticles.update-own[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8641
+                [34mrole_id[39m: [35m4[39m,
+                [34mpermission_id[39m: [35m3[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8234
+              [34mid[39m: [35m5[39m,
+              [34mname[39m: [32m"[39m[32marticles.submit-review[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8634
+                [34mrole_id[39m: [35m4[39m,
+                [34mpermission_id[39m: [35m5[39m,
+              },
+            },
+          ],
+        },
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8660
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: [32m"[39m[32mredacteur-en-chef[39m[32m"[39m,
+        [34mpermissions[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8707
+          [34mall[39m: [
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8225
+              [34mid[39m: [35m1[39m,
+              [34mname[39m: [32m"[39m[32marticles.view[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8649
+                [34mrole_id[39m: [35m3[39m,
+                [34mpermission_id[39m: [35m1[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8140
+              [34mid[39m: [35m2[39m,
+              [34mname[39m: [32m"[39m[32marticles.create[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8644
+                [34mrole_id[39m: [35m3[39m,
+                [34mpermission_id[39m: [35m2[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8230
+              [34mid[39m: [35m4[39m,
+              [34mname[39m: [32m"[39m[32marticles.update-any[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8638
+                [34mrole_id[39m: [35m3[39m,
+                [34mpermission_id[39m: [35m4[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8233
+              [34mid[39m: [35m5[39m,
+              [34mname[39m: [32m"[39m[32marticles.submit-review[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8635
+                [34mrole_id[39m: [35m3[39m,
+                [34mpermission_id[39m: [35m5[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8237
+              [34mid[39m: [35m6[39m,
+              [34mname[39m: [32m"[39m[32marticles.publish[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8631
+                [34mrole_id[39m: [35m3[39m,
+                [34mpermission_id[39m: [35m6[39m,
+              },
+            },
+          ],
+        },
+      },
+      [34;4mSpatie\Permission\Models\Role[39;24m {#8659
+        [34mid[39m: [35m1[39m,
+        [34mname[39m: [32m"[39m[32msuper-admin[39m[32m"[39m,
+        [34mpermissions[39m: [34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8708
+          [34mall[39m: [
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8161
+              [34mid[39m: [35m1[39m,
+              [34mname[39m: [32m"[39m[32marticles.view[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8162
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m1[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8222
+              [34mid[39m: [35m2[39m,
+              [34mname[39m: [32m"[39m[32marticles.create[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8646
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m2[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8218
+              [34mid[39m: [35m3[39m,
+              [34mname[39m: [32m"[39m[32marticles.update-own[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8642
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m3[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8228
+              [34mid[39m: [35m4[39m,
+              [34mname[39m: [32m"[39m[32marticles.update-any[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8640
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m4[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8231
+              [34mid[39m: [35m5[39m,
+              [34mname[39m: [32m"[39m[32marticles.submit-review[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8637
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m5[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8235
+              [34mid[39m: [35m6[39m,
+              [34mname[39m: [32m"[39m[32marticles.publish[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8633
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m6[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8238
+              [34mid[39m: [35m7[39m,
+              [34mname[39m: [32m"[39m[32marticles.delete[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8630
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m7[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8240
+              [34mid[39m: [35m8[39m,
+              [34mname[39m: [32m"[39m[32musers.manage[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8628
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m8[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8242
+              [34mid[39m: [35m9[39m,
+              [34mname[39m: [32m"[39m[32mroles.manage[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8626
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m9[39m,
+              },
+            },
+            [34;4mSpatie\Permission\Models\Permission[39;24m {#8243
+              [34mid[39m: [35m10[39m,
+              [34mname[39m: [32m"[39m[32msettings.manage[39m[32m"[39m,
+              [34mguard_name[39m: [32m"[39m[32mweb[39m[32m"[39m,
+              [34mcreated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mupdated_at[39m: [32m"[39m[32m2026-12-17 13:15:02[39m[32m"[39m,
+              [34mpivot[39m: [34;4mIlluminate\Database\Eloquent\Relations\Pivot[39;24m {#8625
+                [34mrole_id[39m: [35m1[39m,
+                [34mpermission_id[39m: [35m10[39m,
+              },
+            },
+          ],
+        },
+      },
+    ],
+  }
