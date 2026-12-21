@@ -96,6 +96,39 @@
             font-size: .85rem;
         }
 
+        .side-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .side-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: .88rem;
+            font-weight: 600;
+            color: #dcebe3;
+            text-decoration: none;
+            background: rgba(255, 255, 255, .08);
+            transition: background .2s;
+        }
+
+        .side-links a:hover {
+            background: rgba(255, 255, 255, .16);
+        }
+
+        .side-links a.highlight {
+            background: var(--sun);
+            color: var(--forest);
+        }
+
+        .side-links a.highlight:hover {
+            background: #f6c94d;
+        }
+
         .search {
             position: relative;
         }
@@ -449,6 +482,13 @@
             </div>
         </div>
 
+        <div class="side-links">
+            <a href="{{ url('/') }}"><i class="fas fa-home"></i> Accueil</a>
+            <a href="{{ route('tutoriels.showDefault') }}" class="highlight">
+                <i class="fas fa-play-circle"></i> Tutoriels vidéo
+            </a>
+        </div>
+
         <label class="search">
             <i class="fas fa-search"></i>
             <input type="text" id="searchInput" placeholder="Rechercher un manuel" aria-label="Rechercher un manuel">
@@ -638,7 +678,7 @@
         });
 
         // Recherche dans la bibliothèque
-        document.getElementById('searchInput').addEventListener('input', function() {
+        document.getElementById('searchInput').addEventListener('input', function () {
             const filter = this.value.toLowerCase();
             let visible = 0;
             document.querySelectorAll('.book-list .book-item').forEach(item => {
