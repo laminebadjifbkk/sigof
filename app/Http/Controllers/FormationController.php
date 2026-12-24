@@ -6050,6 +6050,8 @@ class FormationController extends Controller
                 'collectivemodule.moduleRelation.domaine',
                 'types_formation',
                 'operateur.user',
+                'evaluateurs',
+                'onfpevaluateurs',
             ])
             ->withCount([
                 'individuelles as evalues_ind' => fn ($q) => $q->whereRaw("TRIM($ind) <> ''"),
