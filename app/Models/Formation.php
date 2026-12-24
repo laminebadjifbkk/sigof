@@ -831,4 +831,13 @@ class Formation extends Model
             get: fn($value) => (empty($value) || str_starts_with($value, '0000-00-00')) ? null : Carbon::parse($value),
         );
     }
+
+    // Admis : >= 60 si la note contient "%", sinon >= 12 (sur 20)
+    private function conditionAdmis(string $colonne): string
+    {
+        // retire "%" et les espaces, et accepte la virgule : "14,5" -> 14.5
+        $valeur = "CAST(REPLACE(REPLACE(REPLACE($colonne, '%', ''), ' ', ''), ',', '.') AS DECIMAL(5,2))";
+
+        return "$valeur >= CASE WHEN LOCATE('%', $colonne) > 0 THEN 60 ELSE 12 END";
+    }
 }

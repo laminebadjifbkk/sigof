@@ -46,32 +46,31 @@
                             </div>
                             <!-- Sales Card -->
                             @foreach ($groupes as $statut => $items)
-                                <div class="col-12 col-md-4 col-lg-2 col-sm-12 col-xs-12 col-xxl-2">
-                                    <div class="card info-card sales-card shadow-sm" style="max-width: 220px;">
-                                        <div class="card-body p-2">
-                                            <h5 class="card-title text-truncate mb-1" title="{{ $statut }}"
-                                                style="font-size: 1rem;">
-                                                {{ $statut }}
-                                            </h5>
-                                            <div class="d-flex align-items-center mb-2">
-                                                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-primary text-white"
-                                                    style="width: 32px; height: 32px; font-size: 1.25rem;">
-                                                    <i class="bi bi-people"></i>
-                                                </div>
-                                                <div class="ps-2">
-                                                    <h6 class="mb-0" style="font-size: 0.9rem;">
-                                                        {{ number_format($items->count(), 0, '', ' ') }}</h6>
-                                                </div>
+                            <div class="col-12 col-md-4 col-lg-2 col-sm-12 col-xs-12 col-xxl-2">
+                                <div class="card info-card sales-card shadow-sm" style="max-width: 220px;">
+                                    <div class="card-body p-2">
+                                        <h5 class="card-title text-truncate mb-1" title="{{ $statut }}"
+                                            style="font-size: 1rem;">
+                                            {{ $statut }}
+                                        </h5>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <div class="card-icon rounded-circle d-flex align-items-center justify-content-center bg-primary text-white"
+                                                style="width: 32px; height: 32px; font-size: 1.25rem;">
+                                                <i class="bi bi-people"></i>
                                             </div>
-                                            <a href="{{ route('formations.parType', ['libelle' => $statut]) }}"
-                                                target="_blank"
-                                                class="btn btn-outline-primary btn-sm w-100 d-flex align-items-center justify-content-center py-1"
-                                                style="font-size: 0.85rem; gap: 6px;">
-                                                Voir plus <i class="bi bi-arrow-right-short"></i>
-                                            </a>
+                                            <div class="ps-2">
+                                                <h6 class="mb-0" style="font-size: 0.9rem;">
+                                                    {{ number_format($items->count(), 0, '', ' ') }}</h6>
+                                            </div>
                                         </div>
+                                        <a href="{{ route('formations.parType', ['libelle' => $statut]) }}" target="_blank"
+                                            class="btn btn-outline-primary btn-sm w-100 d-flex align-items-center justify-content-center py-1"
+                                            style="font-size: 0.85rem; gap: 6px;">
+                                            Voir plus <i class="bi bi-arrow-right-short"></i>
+                                        </a>
                                     </div>
                                 </div>
+                            </div>
                             @endforeach
                         </div>
                     </div>
@@ -83,23 +82,22 @@
         <div class="row">
             <div class="col-lg-12">
                 @if ($message = Session::get('status'))
-                    <div class="alert alert-success bg-success text-light border-0 alert-dismissible fade show"
-                        role="alert">
+                    <div class="alert alert-success bg-success text-light border-0 alert-dismissible fade show" role="alert">
                         <strong>{{ $message }}</strong>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
                 @if ($message = Session::get('danger'))
-                    <div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show"
-                        role="alert">
+                    <div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
                         <strong>{{ $message }}</strong>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
                 @if ($errors->any())
                     @foreach ($errors->all() as $error)
-                        <div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show"
-                            role="alert">{{ $error }}</div>
+                        <div class="alert alert-danger bg-danger text-light border-0 alert-dismissible fade show" role="alert">
+                            {{ $error }}
+                        </div>
                     @endforeach
                 @endif
 
@@ -162,37 +160,36 @@
                             <h5 class="card-title mb-0">{{ $title }}</h5>
 
                             @can('formation-create')
-                                <div class="d-flex align-items-center gap-2">
-                                    <!-- Bouton Ajouter -->
-                                    <a href="#" class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                        data-bs-target="#AddFormationModal" title="Ajouter une formation">
-                                        Ajouter
-                                    </a>
+                            <div class="d-flex align-items-center gap-2">
+                                <!-- Bouton Ajouter -->
+                                <a href="#" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                    data-bs-target="#AddFormationModal" title="Ajouter une formation">
+                                    Ajouter
+                                </a>
 
-                                    <!-- Menu déroulant -->
-                                    <div class="dropdown">
-                                        <a href="#" class="btn btn-sm btn-light" data-bs-toggle="dropdown"
-                                            title="Options">
-                                            <i class="bi bi-three-dots-vertical"></i>
-                                        </a>
-                                        <ul class="dropdown-menu dropdown-menu-end">
-                                            <li>
-                                                <button type="button" class="dropdown-item" data-bs-toggle="modal"
-                                                    data-bs-target="#generate_rapportFormation">
-                                                    <i class="bi bi-file-earmark-text"></i> Générer suivi-convention
-                                                </button>
-                                            </li>
-                                        </ul>
-                                    </div>
+                                <!-- Menu déroulant -->
+                                <div class="dropdown">
+                                    <a href="#" class="btn btn-sm btn-light" data-bs-toggle="dropdown" title="Options">
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                                data-bs-target="#generate_rapportFormation">
+                                                <i class="bi bi-file-earmark-text"></i> Générer suivi-convention
+                                            </button>
+                                        </li>
+                                    </ul>
                                 </div>
+                            </div>
                             @endcan
                             @can('suivi-formation')
-                                <div class="d-flex align-items-center gap-2">
-                                    <button type="button" class="dropdown-item" data-bs-toggle="modal"
-                                        data-bs-target="#generate_rapportFormation">
-                                        <i class="bi bi-file-earmark-text"></i> Générer suivi-convention
-                                    </button>
-                                </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                    data-bs-target="#generate_rapportFormation">
+                                    <i class="bi bi-file-earmark-text"></i> Générer suivi-convention
+                                </button>
+                            </div>
                             @endcan
                         </div> --}}
 
@@ -229,8 +226,7 @@
                                         </button>
                                         @can('suivi-convention')
                                             <div class="dropdown">
-                                                <a href="#" class="btn btn-sm btn-light" data-bs-toggle="dropdown"
-                                                    title="Options">
+                                                <a href="#" class="btn btn-sm btn-light" data-bs-toggle="dropdown" title="Options">
                                                     <i class="bi bi-three-dots-vertical"></i>
                                                 </a>
                                                 <ul class="dropdown-menu dropdown-menu-end">
@@ -238,6 +234,12 @@
                                                         <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                                             data-bs-target="#generate_rapportFormation">
                                                             <i class="bi bi-file-earmark-text"></i> Suivi-convention
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                                            data-bs-target="#rapportAdmis">
+                                                            <i class="bi bi-mortarboard"></i> Admis par formation
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -250,15 +252,14 @@
                         </div>
                         @if ($formations->isNotEmpty())
                             <div class="table-responsive">
-                                <table
-                                    class="table datatables table-bordered table-hover align-middle justify-content-center"
+                                <table class="table datatables table-bordered table-hover align-middle justify-content-center"
                                     id="table-formations">
                                     <thead class="table-success text-center">
                                         <tr>
                                             <th width='6%' class="text-center">Code</th>
                                             <th width='8%' class="text-center">Conv.</th>
                                             {{-- <th width='15%'>Type demande</th> --}}
-                                            {{--  <th width='15%'>Localité</th> --}}
+                                            {{-- <th width='15%'>Localité</th> --}}
                                             <th width='25%'>Bénéficiaires</th>
                                             <th>Modules</th>
                                             <th>Qualif.</th>
@@ -275,14 +276,15 @@
                                                 <td style="text-align: center">{{ $formation?->code }}</td>
                                                 <td style="text-align: center">{{ $formation?->numero_convention }}</td>
                                                 {{-- <td>{{ $formation->types_formation->name ?? 'Non spécifié' }}</td> --}}
-                                                {{--  <td>{{ $formation->departement->region->nom ?? 'Non spécifié' }}</td> --}}
+                                                {{-- <td>{{ $formation->departement->region->nom ?? 'Non spécifié' }}</td> --}}
                                                 <td>{{ $formation?->name ?? ' ' }}</td>
                                                 {{-- <td>
-                                                <span
-                                                    class="{{ $formation->module->name ?? ($formation->collectivemodule->module ?? 'Aucun') }}">
-                                                    {{ $formation->module->name ?? ($formation->collectivemodule->module ?? 'Aucun') }}
-                                                </span>
-                                            </td> --}}
+                                                    <span
+                                                        class="{{ $formation->module->name ?? ($formation->collectivemodule->module ?? 'Aucun') }}">
+                                                        {{ $formation->module->name ?? ($formation->collectivemodule->module ??
+                                                        'Aucun') }}
+                                                    </span>
+                                                </td> --}}
                                                 <td>
                                                     {{ $formation?->module?->name ?? ($formation?->collectivemodule?->module ?? '') }}
                                                 </td>
@@ -300,8 +302,7 @@
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    <a><span
-                                                            class="{{ $formation->statut }}">{{ $formation->statut }}</span></a>
+                                                    <a><span class="{{ $formation->statut }}">{{ $formation->statut }}</span></a>
                                                 </td>
                                                 @can('formation-show')
                                                     <td>
@@ -314,9 +315,8 @@
 
                                                             <!-- Menu déroulant d'actions -->
                                                             <div class="dropdown">
-                                                                <a href="#" class="btn btn-sm btn-light"
-                                                                    data-bs-toggle="dropdown" aria-expanded="false"
-                                                                    title="Plus d'actions">
+                                                                <a href="#" class="btn btn-sm btn-light" data-bs-toggle="dropdown"
+                                                                    aria-expanded="false" title="Plus d'actions">
                                                                     <i class="bi bi-three-dots-vertical"></i>
                                                                 </a>
                                                                 <ul class="dropdown-menu dropdown-menu-end">
@@ -330,13 +330,11 @@
                                                                     @endcan
                                                                     @can('formation-delete')
                                                                         <li>
-                                                                            <form
-                                                                                action="{{ route('formations.destroy', $formation) }}"
+                                                                            <form action="{{ route('formations.destroy', $formation) }}"
                                                                                 method="POST" class="dropdown-item show_confirm">
                                                                                 @csrf
                                                                                 @method('DELETE')
-                                                                                <button type="submit"
-                                                                                    class="dropdown-item text-danger">
+                                                                                <button type="submit" class="dropdown-item text-danger">
                                                                                     <i class="bi bi-trash"></i> Supprimer
                                                                                 </button>
                                                                             </form>
@@ -387,7 +385,8 @@
                                         <label for="name" class="form-label">Bénéficiaires<span
                                                 class="text-danger mx-1">*</span></label>
                                         <textarea name="name" id="name" rows="1"
-                                            class="form-control form-control-sm @error('name') is-invalid @enderror" placeholder="Bénéficiaires">{{ old('name') }}</textarea>
+                                            class="form-control form-control-sm @error('name') is-invalid @enderror"
+                                            placeholder="Bénéficiaires">{{ old('name') }}</textarea>
                                         @error('name')
                                             <span class="invalid-feedback" role="alert">
                                                 <div>{{ $message }}</div>
@@ -520,8 +519,7 @@
 
                                     <div class="col-12 col-md-12 col-lg-4 col-sm-12 col-xs-12 col-xxl-4">
                                         <label for="prevue_h" class="form-label">Effectif prévu homme</label>
-                                        <input type="number" name="prevue_h" min="0" max="25"
-                                            value="{{ old('prevue_h') }}"
+                                        <input type="number" name="prevue_h" min="0" max="25" value="{{ old('prevue_h') }}"
                                             class="form-control form-control-sm @error('prevue_h') is-invalid @enderror"
                                             id="prevue_h" placeholder="Effectif homme">
                                         @error('prevue_h')
@@ -533,8 +531,7 @@
 
                                     <div class="col-12 col-md-12 col-lg-4 col-sm-12 col-xs-12 col-xxl-4">
                                         <label for="prevue_f" class="form-label">Effectif prévu femme</label>
-                                        <input type="number" name="prevue_f" min="0" max="25"
-                                            value="{{ old('prevue_f') }}"
+                                        <input type="number" name="prevue_f" min="0" max="25" value="{{ old('prevue_f') }}"
                                             class="form-control form-control-sm @error('prevue_f') is-invalid @enderror"
                                             id="prevue_f" placeholder="Effectif femme">
                                         @error('prevue_f')
@@ -587,8 +584,7 @@
                                         <label for="code" class="form-label">Code<span
                                                 class="text-danger mx-1">*</span></label>
                                         <div class="input-group has-validation">
-                                            <input type="text" name="code"
-                                                value="{{ $numFormation ?? old('code') }}"
+                                            <input type="text" name="code" value="{{ $numFormation ?? old('code') }}"
                                                 class="form-control form-control-sm @error('code') is-invalid @enderror"
                                                 id="code" placeholder="code">
                                             @error('code')
@@ -681,8 +677,7 @@
                                             Tous
                                         </option>
                                         @foreach ($poles as $pole)
-                                            <option value="{{ $pole->id }}"
-                                                {{ old('pole_id') == $pole->id ? 'selected' : '' }}>
+                                            <option value="{{ $pole->id }}" {{ old('pole_id') == $pole->id ? 'selected' : '' }}>
                                                 {{ $pole->name ?? $pole->code }}
                                             </option>
                                         @endforeach
@@ -750,9 +745,94 @@
                 </div>
             </div>
         </div>
+
+        <div class="modal fade" id="rapportAdmis" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow">
+                    <div class="modal-header text-white"
+                        style="background: linear-gradient(135deg, #2c3e50 0%, #4a6fa5 100%);">
+                        <h1 class="h5 mb-0"><i class="bi bi-mortarboard me-2"></i>Admis par formation</h1>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Fermer"></button>
+                    </div>
+
+                    <form method="post" action="{{ route('formations.reports.admis') }}">
+                        @csrf
+                        <div class="modal-body px-4 py-4">
+                            @if ($errors->admis->any())
+                                <div class="alert alert-danger small">
+                                    @foreach ($errors->admis->all() as $message)
+                                        <div>{{ $message }}</div>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Année de formation</label>
+                                    <select name="annee" class="form-select form-select-sm">
+                                        <option value="">-- Choisir --</option>
+                                        @foreach ($formations_annee as $a)
+                                            <option value="{{ $a->annee }}" @selected(old('annee') == $a->annee)>{{ $a->annee }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Statut</label>
+                                    <select name="statut" class="form-select form-select-sm">
+                                        <option value="Tous">Tous</option>
+                                        @foreach ($formations_statut as $s)
+                                            <option value="{{ $s->statut }}" @selected(old('statut') == $s->statut)>
+                                                {{ $s->statut }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Pôle</label>
+                                    <select name="pole_id" class="form-select form-select-sm">
+                                        <option value="Tous">Tous</option>
+                                        @foreach ($poles as $pole)
+                                            <option value="{{ $pole->id }}" @selected(old('pole_id') == $pole->id)>
+                                                {{ $pole->name ?? $pole->code }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Évaluation du</label>
+                                    <input type="date" name="eval_from" value="{{ old('eval_from') }}"
+                                        class="form-control form-control-sm">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">au</label>
+                                    <input type="date" name="eval_to" value="{{ old('eval_to') }}"
+                                        class="form-control form-control-sm">
+                                </div>
+                                <small class="text-muted">Indiquez une année, une période d'évaluation, ou les deux.</small>
+                            </div>
+                        </div>
+                        <div class="modal-footer border-0 pt-0">
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                                data-bs-dismiss="modal">Fermer</button>
+                            <button type="submit" class="btn btn-primary btn-sm"><i
+                                    class="bi bi-download me-1"></i>Générer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        @if ($errors->admis->any())
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    new bootstrap.Modal(document.getElementById('rapportAdmis')).show();
+                });
+            </script>
+        @endif
+
         {{-- RECHERCHE AVANCEE --}}
-        <div class="modal fade" id="generate_rapport" tabindex="-1" role="dialog"
-            aria-labelledby="generate_rapportLabel" aria-hidden="true">
+        <div class="modal fade" id="generate_rapport" tabindex="-1" role="dialog" aria-labelledby="generate_rapportLabel"
+            aria-hidden="true">
             <div class="modal-dialog modal-dialog modal-lg">
                 <div class="modal-content border-0 shadow-lg rounded-4">
                     <div class="modal-header text-white"
@@ -813,8 +893,7 @@
 
                                 <div class="col-12">
                                     <div class="form-floating">
-                                        <input type="text" name="numero_convention"
-                                            value="{{ old('numero_convention') }}"
+                                        <input type="text" name="numero_convention" value="{{ old('numero_convention') }}"
                                             class="form-control @error('numero_convention') is-invalid @enderror"
                                             id="numero_convention" placeholder="Numéro convention">
                                         <label for="numero_convention"><i class="bi bi-hash me-1"></i>Numéro
@@ -834,9 +913,9 @@
                                             placeholder="Opérateurs">
                                         <label for="operateur"><i class="bi bi-diagram-3 me-1"></i>Opérateurs</label>
                                         @error('operateur')
-                                            <span class="invalid-feedback" role="alert">
-                                                <div>{{ $message }}</div>
-                                            </span>
+                                        <span class="invalid-feedback" role="alert">
+                                            <div>{{ $message }}</div>
+                                        </span>
                                         @enderror
                                     </div>
                                 </div> --}}
@@ -898,14 +977,14 @@
                 }
             }
         });
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             const loadMoreBtn = document.getElementById('loadMoreBtn');
             const missionsContainer = document.getElementById('missions-container');
 
             if (!loadMoreBtn) return;
 
-            loadMoreBtn.addEventListener('click', function(e) {
+            loadMoreBtn.addEventListener('click', function (e) {
                 e.preventDefault();
 
                 fetch(this.href)

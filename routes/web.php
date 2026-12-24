@@ -713,6 +713,9 @@ Route::group(['middleware' => ['XSS']], function () {
         Route::get('formations/reports', [FormationController::class, 'reports'])->name('formations.reports');
         Route::post('formations/reports', [FormationController::class, 'generateReport']);
 
+        Route::post('formations/reports-admis', [FormationController::class, 'reportAdmis'])
+    ->name('formations.reports.admis');
+
         Route::put('fileDestroy', [FileController::class, 'fileDestroy'])->name('fileDestroy');
         Route::put('fileValidate', [FileController::class, 'fileValidate'])->name('fileValidate');
         Route::put('fileInvalide', [FileController::class, 'fileInvalide'])->name('fileInvalide');

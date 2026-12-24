@@ -5338,138 +5338,6 @@ class FormationController extends Controller
         return redirect()->back();
     }
 
-    /* public function generateReport(Request $request)
-    {
-        $this->validate($request, [
-            'annee'  => 'required|numeric',
-            'statut' => 'required|string',
-        ]);
-
-        if ($request->statut === 'Tous') {
-            $formations = Formation::whereYear('date_convention', $request->annee)
-                ->get();
-        } else {
-            $formations = Formation::whereYear('date_convention', $request->annee)
-                ->where('statut', $request->statut)
-                ->get();
-        }
-
-        $title = 'SUIVI CONVENTIONS  ' . $request->annee;
-
-        return view('formations.reports', compact(
-            'formations',
-            'title'
-        ));
-    } */
-
-    /* public function generateReport(Request $request)
-    {
-        $this->validate($request, [
-            'annee'   => 'required|numeric',
-            'statut'  => 'required|string',
-            'pole_id' => 'required'
-        ]);
-
-        // 1️⃣ Récupérer les régions du pôle
-        $regionIds = Region::whereHas('antennes', function ($q) use ($request) {
-            $q->where('antennes.id', $request->pole_id)
-                ->whereNull('antennesregions.deleted_at');
-        })
-            ->pluck('id');
-
-        // $query = Formation::whereYear('date_convention', $request->annee);
-        $query = Formation::where('annee', $request->annee);
-
-        if ($request->statut !== 'Tous') {
-            $query->where('statut', $request->statut);
-        }
-
-        if ($request->pole_id !== 'Tous') {
-            $query->whereHas('departement', function ($q) use ($regionIds) {
-                $q->whereIn('regions_id', $regionIds);
-            });
-        }
-
-        $formations = $query->get();
-
-        $title = 'SUIVI CONVENTIONS ' . $request->annee;
-
-        if ($request->pole_id !== 'Tous') {
-            $pole = Antenne::findOrFail($request->pole_id);
-
-            $nomPole = $pole->name ?? $pole->libelle ?? $pole->code;
-
-            $title .= ' - ' . strtoupper($nomPole);
-        }
-
-        return view('formations.reports', compact(
-            'formations',
-            'title'
-        ));
-    } */
-    /*
-    public function generateReport(Request $request)
-    {
-        $request->validate([
-            'from_date' => ['required', 'date'],
-            'to_date'   => ['required', 'date'],
-            'statut'    => ['required', 'string'],
-            'pole_id'   => ['required'],
-        ]);
-
-        $fromDate = Carbon::parse($request->from_date);
-        $toDate   = Carbon::parse($request->to_date);
-
-        $query = Formation::whereBetween('date_debut', [
-            $fromDate->startOfDay(),
-            $toDate->endOfDay(),
-        ]);
-
-        if ($request->statut !== 'Tous') {
-            $query->where('statut', $request->statut);
-        }
-
-        if ($request->pole_id !== 'Tous') {
-
-            // Récupération des régions du pôle
-            $regionIds = Region::whereHas('antennes', function ($q) use ($request) {
-                $q->where('antennes.id', $request->pole_id)
-                    ->whereNull('antennesregions.deleted_at');
-            })->pluck('id');
-
-            $query->whereHas('departement', function ($q) use ($regionIds) {
-                $q->whereIn('regions_id', $regionIds);
-            });
-        }
-
-        $formations = $query->get();
-
-        // Construction du titre
-        $periode = $fromDate->isSameDay($toDate)
-            ? 'DU ' . $fromDate->format('d/m/Y')
-            : 'DU ' . $fromDate->format('d/m/Y') . ' AU ' . $toDate->format('d/m/Y');
-
-        $title = 'SUIVI DES CONVENTIONS ' . $periode;
-
-        if ($request->statut !== 'Tous') {
-            $title .= ' - ' . strtoupper($request->statut);
-        }
-
-        if ($request->pole_id !== 'Tous') {
-            $pole = Antenne::find($request->pole_id);
-
-            if ($pole) {
-                $title .= ' - ' . strtoupper($pole->name ?? $pole->libelle ?? $pole->code);
-            }
-        }
-
-        return view('formations.reports', [
-            'formations' => $formations,
-            'title'      => $title,
-            'from_date'  => $fromDate->format('d/m/Y'),
-            'to_date'    => $toDate->format('d/m/Y'),
-        ]);
-    } */
     public function generateReport(Request $request)
     {
         $request->validate([
@@ -6151,5 +6019,56 @@ class FormationController extends Controller
             Alert::error('Erreur', 'Une erreur est survenue lors de la génération du PDF.');
             return redirect()->back();
         }
+    }
+    private const COL_DATE_EVAL = 'date_evaluation';
+    private const COL_NOTE      = 'note_obtenue';
+
+    public function reportAdmis(Request $request)
+    {
+        $data = $request->validateWithBag('admis', [
+            'annee'     => ['nullable', 'required_without:eval_from', 'integer'],
+            'eval_from' => ['nullable', 'required_with:eval_to', 'date'],
+            'eval_to'   => ['nullable', 'required_with:eval_from', 'date', 'after_or_equal:eval_from'],
+            'statut'    => ['required', 'string'],
+            'pole_id'   => ['required'],
+        ]);
+
+        $ind = 'individuelles.' . self::COL_NOTE;
+        $col = 'listecollectives.' . self::COL_NOTE;
+
+        $admisInd = fn ($civilite) => fn ($q) => $q
+            ->join('users', 'users.id', '=', 'individuelles.users_id')
+            ->where('users.civilite', $civilite)
+            ->whereRaw($this->conditionAdmis($ind));
+
+        $admisCol = fn ($civilite) => fn ($q) => $q
+            ->where('civilite', $civilite)
+            ->whereRaw($this->conditionAdmis($col));
+
+        $formations = Formation::with(['departement.region', 'module', 'collectivemodule'])
+            ->withCount([
+                'individuelles as evalues_ind' => fn ($q) => $q->whereRaw("TRIM($ind) <> ''"),
+                'listecollectives as evalues_col' => fn ($q) => $q->whereRaw("TRIM($col) <> ''"),
+                'individuelles as admis_ind_h' => $admisInd('M.'),
+                'individuelles as admis_ind_f' => $admisInd('Mme'),
+                'listecollectives as admis_col_h' => $admisCol('M.'),
+                'listecollectives as admis_col_f' => $admisCol('Mme'),
+            ])
+            ->when($data['annee'] ?? null, fn ($q, $annee) => $q->where('annee', $annee))
+            ->when($data['eval_from'] ?? null, fn ($q) => $q
+                ->whereDate(self::COL_DATE_EVAL, '>=', $data['eval_from'])
+                ->whereDate(self::COL_DATE_EVAL, '<=', $data['eval_to']))
+            ->when($data['statut'] !== 'Tous', fn ($q) => $q->where('statut', $data['statut']))
+            ->when($data['pole_id'] !== 'Tous', function ($q) use ($data) {
+                $regionIds = Region::whereHas('antennes', fn ($a) => $a
+                    ->where('antennes.id', $data['pole_id'])
+                    ->whereNull('antennesregions.deleted_at'))->pluck('id');
+
+                $q->whereHas('departement', fn ($d) => $d->whereIn('regions_id', $regionIds));
+            })
+            ->orderBy(self::COL_DATE_EVAL)
+            ->get();
+
+        return view('formations.reports_admis', compact('formations'));
     }
 }
