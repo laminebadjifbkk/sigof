@@ -6020,8 +6020,7 @@ class FormationController extends Controller
             return redirect()->back();
         }
     }
-    private const COL_DATE_EVAL = 'date_evaluation';
-    private const COL_NOTE      = 'note_obtenue';
+    private const COL_DATE_EVAL = 'date_pv';
 
     public function reportAdmis(Request $request)
     {
@@ -6033,8 +6032,8 @@ class FormationController extends Controller
             'pole_id'   => ['required'],
         ]);
 
-        $ind = 'individuelles.' . self::COL_NOTE;
-        $col = 'listecollectives.' . self::COL_NOTE;
+        $ind = 'individuelles.note_obtenue';
+        $col = 'listecollectives.note_obtenue';
 
         $admisInd = fn ($civilite) => fn ($q) => $q
             ->join('users', 'users.id', '=', 'individuelles.users_id')
@@ -6045,7 +6044,13 @@ class FormationController extends Controller
             ->where('civilite', $civilite)
             ->whereRaw($this->conditionAdmis($col));
 
-        $formations = Formation::with(['departement.region', 'module', 'collectivemodule'])
+        $formations = Formation::with([
+                'departement.region',
+                'module.domaine',
+                'collectivemodule.moduleRelation.domaine',
+                'types_formation',
+                'operateur.user',
+            ])
             ->withCount([
                 'individuelles as evalues_ind' => fn ($q) => $q->whereRaw("TRIM($ind) <> ''"),
                 'listecollectives as evalues_col' => fn ($q) => $q->whereRaw("TRIM($col) <> ''"),
@@ -6066,9 +6071,32 @@ class FormationController extends Controller
 
                 $q->whereHas('departement', fn ($d) => $d->whereIn('regions_id', $regionIds));
             })
-            ->orderBy(self::COL_DATE_EVAL)
             ->get();
 
-        return view('formations.reports_admis', compact('formations'));
+        $title = 'ADMIS PAR FORMATION';
+
+        if (!empty($data['annee'])) {
+            $title .= ' - ANNÉE ' . $data['annee'];
+        }
+        if (!empty($data['eval_from'])) {
+            $title .= ' - ÉVALUATIONS DU ' . Carbon::parse($data['eval_from'])->format('d/m/Y')
+                    . ' AU ' . Carbon::parse($data['eval_to'])->format('d/m/Y');
+        }
+        if ($data['statut'] !== 'Tous') {
+            $title .= ' - ' . mb_strtoupper($data['statut']);
+        }
+        if ($data['pole_id'] !== 'Tous' && ($pole = Antenne::find($data['pole_id']))) {
+            $title .= ' - ' . mb_strtoupper($pole->name ?? $pole->code);
+        }
+
+        return view('formations.reports_admis', compact('formations', 'title'));
+    }
+
+    // Admis : >= 60 si la note contient "%", sinon >= 12 (sur 20)
+    private function conditionAdmis(string $colonne): string
+    {
+        $valeur = "CAST(REPLACE(REPLACE(REPLACE($colonne, '%', ''), ' ', ''), ',', '.') AS DECIMAL(5,2))";
+
+        return "$valeur >= CASE WHEN LOCATE('%', $colonne) > 0 THEN 60 ELSE 12 END";
     }
 }
