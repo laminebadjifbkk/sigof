@@ -67,7 +67,7 @@
                                     <td>{{ $h + $f }}</td>
                                     <td>{{ $evalues ? round(($h + $f) * 100 / $evalues, 1) . ' %' : '-' }}</td>
                                     <td>{{ $formation?->operateur?->user?->display_operateur }}</td>
-                                    <td>{{ $formation?->onfpevaluateurs->pluck('name')->filter()->join(', ') }}</td>
+                                    <td>{{ $formation?->onfpevaluateurs->map(fn ($e) => trim($e->name . ' ' . $e->lastname))->filter()->join(', ') }}</td>
                                     <td>{{ $formation?->statut }}</td>
                                 </tr>
                             @endforeach
