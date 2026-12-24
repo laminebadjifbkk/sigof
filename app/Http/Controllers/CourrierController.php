@@ -12,6 +12,7 @@ use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\DB;
 use RealRashid\SweetAlert\Facades\Alert;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Mail;
 
 class CourrierController extends Controller
 {
@@ -200,7 +201,7 @@ class CourrierController extends Controller
         return redirect()->back();
     } */
 
-    public function send(int $id)
+   /*  public function send(int $id)
     {
         $mailer = app(BrevoMailer::class);
 
@@ -213,19 +214,6 @@ class CourrierController extends Controller
         $defaultEmails = [
             'mouhamet.ndime@onfp.sn',
         ];
-
-        /*      $emails = collect($defaultEmails)
-            ->merge($arrive->employees->users->pluck('email'))
-            ->filter()
-            ->map(fn($email) => strtolower(trim($email)))
-            ->filter(fn($email) => filter_var($email, FILTER_VALIDATE_EMAIL))
-            ->unique()
-            ->values();
-
-        if ($emails->isEmpty()) {
-            Alert::warning('Attention', 'Aucun destinataire valide trouvé.');
-            return redirect()->back();
-        } */
 
         $emails = collect($defaultEmails)
             ->merge(
@@ -288,7 +276,63 @@ class CourrierController extends Controller
         }
 
         return redirect()->back();
-    }
+    } */
+
+        public function send(int $id)
+        {
+            $arrive = Arrive::with(['employees.user'])->findOrFail($id);
+
+            // =========================
+            // DESTINATAIRES
+            // =========================
+
+            $defaultEmails = [
+                'mouhamet.ndime@onfp.sn',
+            ];
+
+            $emails = collect($defaultEmails)
+                ->merge($arrive->employees->pluck('user.email'))
+                ->filter()
+                ->map(fn ($email) => strtolower(trim($email)))
+                ->filter(fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL))
+                ->unique()
+                ->values();
+
+            if ($emails->isEmpty()) {
+                Alert::warning('Attention', 'Aucun destinataire valide trouvé.');
+                return redirect()->back();
+            }
+
+            // =========================
+            // ENVOI VIA GMAIL
+            // =========================
+
+            try {
+                // Envoi par lots, en copie cachée (les adresses restent privées)
+                foreach ($emails->chunk(90) as $lot) {
+                    Mail::mailer('smtp')->send(
+                        'emails.imputation-courrier',
+                        ['arrive' => $arrive],
+                        function ($message) use ($lot) {
+                            $message->to(config('mail.from.address'), config('mail.from.name'))
+                                ->bcc($lot->values()->all())
+                                ->subject('IMPUTATION DE COURRIER ONFP');
+                        }
+                    );
+                }
+
+                Alert::success('Succès', 'Les notifications ont été envoyées avec succès.');
+            } catch (\Throwable $e) {
+                logger()->error('Erreur envoi Gmail imputation courrier', [
+                    'arrive_id' => $arrive->id,
+                    'error'     => $e->getMessage(),
+                ]);
+
+                Alert::error('Erreur', 'Une erreur est survenue lors de l’envoi des notifications.');
+            }
+
+            return redirect()->back();
+        }
 
     public function courriersDirection()
     {
