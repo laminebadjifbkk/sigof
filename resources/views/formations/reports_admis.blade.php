@@ -26,36 +26,27 @@
                     <a href="{{ route('formations.index') }}" class="btn btn-success btn-sm" title="retour">
                         <i class="bi bi-arrow-counterclockwise"></i></a> | {{ $title }}
                 </h5>
-                <div class="row g-3 mb-4">
-                    @foreach ([
-                            ['Évalués', $totEval, 'bi-people', 'primary', null],
-                            ['Admis', $totH + $totF, 'bi-mortarboard', 'success', null],
-                            ['Hommes / Femmes admis', $totH . ' / ' . $totF, 'bi-gender-ambiguous', 'info', null],
-                            [
-                                'Taux de réussite',
-                                $totEval ? round(($totH + $totF) * 100 / $totEval, 1) . ' %' : '-',
-                                'bi-graph-up',
-                                'warning',
-                                $totEval ? ($totH + $totF) * 100 / $totEval : 0
-                            ],
-                        ] as [$libelle, $valeur, $icone, $couleur, $barre])
-                        <div class="col-6 col-lg-3">
-                            <div class="border rounded-3 shadow-sm p-3 h-100 border-start border-4 border-{{ $couleur }}">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <div class="text-muted small text-uppercase">{{ $libelle }}</div>
-                                        <div class="fs-4 fw-bold">{{ $valeur }}</div>
-                                    </div>
-                                    <i class="bi {{ $icone }} fs-2 text-{{ $couleur }}"></i>
-                                </div>
-                                @if (!is_null($barre))
-                                    <div class="progress mt-2" style="height: 5px;">
-                                        <div class="progress-bar bg-{{ $couleur }}" style="width: {{ $barre }}%"></div>
-                                    </div>
-                                @endif
-                            </div>
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="row g-0 text-center py-3">
+                        <div class="col-6 col-md-3 py-2">
+                            <div class="fs-3 fw-bold">{{ $lignes->count() }}</div>
+                            <div class="small text-muted">Formations</div>
                         </div>
-                    @endforeach
+                        <div class="col-6 col-md-3 py-2 border-start">
+                            <div class="fs-3 fw-bold">{{ $totEval }}</div>
+                            <div class="small text-muted">Évalués</div>
+                        </div>
+                        <div class="col-6 col-md-3 py-2 border-start">
+                            <div class="fs-3 fw-bold text-success">{{ $totH + $totF }}</div>
+                            <div class="small text-muted">Admis · {{ $totH }} H / {{ $totF }} F</div>
+                        </div>
+                        <div class="col-6 col-md-3 py-2 border-start">
+                            <div class="fs-3 fw-bold text-primary">
+                                {{ $totEval ? round(($totH + $totF) * 100 / $totEval, 1) . ' %' : '-' }}
+                            </div>
+                            <div class="small text-muted">Taux de réussite</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="table-responsive">
                     <table class="table datatables align-middle" id="table-admis">
