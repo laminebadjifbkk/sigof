@@ -6092,11 +6092,13 @@ class FormationController extends Controller
         return view('formations.reports_admis', compact('formations', 'title'));
     }
 
-    // Admis : >= 60 si la note contient "%", sinon >= 12 (sur 20)
+   // Admis : "attesté(e)", >= 60 pour un pourcentage, sinon >= 12 (sur 20)
     private function conditionAdmis(string $colonne): string
     {
         $valeur = "CAST(REPLACE(REPLACE(REPLACE($colonne, '%', ''), ' ', ''), ',', '.') AS DECIMAL(5,2))";
 
-        return "$valeur >= CASE WHEN LOCATE('%', $colonne) > 0 THEN 60 ELSE 12 END";
+        // pourcentage si la note contient "%" ou dépasse 20
+        return "(TRIM($colonne) LIKE 'attest%'
+            OR $valeur >= CASE WHEN LOCATE('%', $colonne) > 0 OR $valeur > 20 THEN 60 ELSE 12 END)";
     }
 }
